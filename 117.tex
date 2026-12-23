@@ -1,0 +1,1536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.03}
+\clubpenalty=10000
+\widowpenalty=10000
+\postdisplaypenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\title{Random matrices and rotating gravitational systems}
+\author{Astra, Sonnet and Banica}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can astronomers who see only mutual distances detect a rotation of their whole system? For $N$ equal gravitating masses in space we recover the missing angular velocity at generic positions from third derivatives of squared distances. For independent uniform positions in the unit ball, the rescaled Gram matrix of this linear system converges to a stable law of index $3/4$, jointly with the spectrum of the Wintner-Conley matrix. The same close pairs occur in both limits. Each pair leaves one axis invisible, which leads to different tail exponents for the largest and smallest eigenvalues. For any bounded density of compact support we obtain the stable fluctuations around a deterministic matrix, which vanishes precisely for uniform balls. We then compare 2 opposite spins at time $t/\sqrt N$, when the closest pairs can already have passed pericenter. We compute the limiting separation after subtracting the mean field. In the uniform ball the limiting matrix has all exponential moments for $t>0$, and its fluctuations for large $t$ are given by a Gaussian orthogonal ensemble and an independent scalar matrix.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Suppose we could see the other planets but none of the fixed stars. We know the masses, we have a clock, and we can measure every mutual distance. How much do we need to measure today in order to predict the distances tomorrow?
+
+Poincar\'e asks a question of this kind in Chapter VII of \cite{P}. The first difficulty is easy to see. If we give the whole system an additional angular velocity, none of the rates at which the distances vary will change. Would the second derivatives tell us which way the system is turning?
+
+At the same positions $X_i$ consider the 2 choices of initial velocities
+\[
+                 V_i^+=u\times X_i,\qquad V_i^-=-u\times X_i.
+\]
+The first derivatives of the distances vanish, and the second derivatives agree by time reversal. Do the third derivatives distinguish the 2 motions? If they do, how accurately must we measure them? The second question becomes particularly interesting when there are many bodies.
+
+We take $N$ equal masses $1/N$ in $\mathbb R^3$, with gravitational constant $1$. Write $X$ for the matrix of position rows at the observation time, and put
+\[
+ L=\frac1N\sum_{i<j}\frac{(e_i-e_j)(e_i-e_j)^t}{|X_i-X_j|^3},
+ \qquad Z=LX,\qquad s_{ij}=|x_i-x_j|^2.
+\]
+Thus the accelerations are $-Z_i$. Define $Q$ by giving its rows, indexed by pairs,
+\[
+                 q_{ij}=(X_i-X_j)\times(Z_i-Z_j).
+\]
+We use the usual scalar product to identify a row with a vector. All distances are labeled, and all derivatives refer to a single time.
+
+\begin{introthm}
+Let $N\ge4$ and let the positions have a joint density. Almost surely, for every choice of velocities, the observations
+\[
+                   (s_{ij},s'_{ij},s'''_{ij})_{i<j}
+\]
+determine the motion up to a constant orthogonal transformation, a translation and a boost. After fitting the first $2$ columns of data, adding a rotation $u\times X_i$ changes the last column by $-4Qu$, where $Q$ has rank $3$.
+\end{introthm}
+
+One can also keep the second derivatives. They leave at most $2$ possibilities at every spatial configuration. We describe the exceptional velocities and show how a symmetry can hide an axis for all time. Thus the hypothesis on the positions in Theorem A has a purpose.
+
+For the random matrix problem take independent uniform positions in the unit ball $B$ of $\mathbb R^3$. Let $\Gamma_j$ be the successive arrival times of a Poisson process of rate $1$. Independently, choose independent marks $(P_j,E_j)$ with $P_j$ uniform in $B$ and $E_j$ uniform on the sphere, independently of one another. Put
+\[
+ W(P,e)=2^{-1/3}\left((P\times e)(P\times e)^t+\frac{I-ee^t}{5}\right).
+\]
+In outer products we regard both factors as columns before transposing the second. With $\lambda_j$ in decreasing order, we obtain the following joint limit.
+
+\begin{introthm}
+For independent uniform positions in $B$, as $N\to\infty$,
+\[
+ \left(\left(\frac{\lambda_j(L)}N\right)_{j\ge1},\frac{Q^tQ}{N^{5/3}}\right)
+ \ \longrightarrow\
+ \left(\left(\frac1{\Gamma_j}\right)_{j\ge1},\
+             H=\sum_{j\ge1}\frac{W(P_j,E_j)}{\Gamma_j^{4/3}}\right)
+\]
+in law in $l^2(\mathbb N)\times\mathbb R^{3\times3}$, with zeros appended to the finite spectrum. The matrix $H$ is positive definite almost surely and strictly stable of index $3/4$.
+\end{introthm}
+
+The 2 matrices have quite different sizes. The first acts on the space of bodies and the second on the space of rotations. A very close pair gives a large eigenvalue of $L$, yet it contributes nothing to leading order to a rotation about its own direction. This observation has a quantitative consequence.
+
+\begin{introthm}
+For the limiting matrix $H$ of Theorem B put $h_+=\lambda_{\max}(H)$ and $h_-=\lambda_{\min}(H)$. As $t\to\infty$ we have
+\[
+ P(h_+>t)\sim C_+t^{-3/4},\qquad
+ P(h_->t)\sim C_-t^{-3/2},\qquad
+ P(h_+/h_->t)\sim C_*t^{-3/4}
+\]
+with explicit constants in $(0,\infty)$. Moreover $E(h_-^{-p})<\infty$ for every $p>0$.
+\end{introthm}
+
+In particular the strongest direction has infinite mean squared response, while the weakest direction has finite mean squared response. For the inverse problem the latter is the important one. The root mean square response per pair to a unit spin has order $N^{-1/6}$ in probability, even in the weakest direction. With independent errors on the third derivatives, the error in the fitted rotation has order $N^{-5/6}$ in probability.
+
+The uniform ball has a special property. Its continuous gravitational field is proportional to the position vector, so the third derivative test for rotation receives its entire signal from fluctuations. We compute the additional term for a radial perturbation on the scale $N^{-1/6}$. We also study how much of the trace of a Euclidean random Laplacian lies in a vanishing fraction of its eigenvalues. In dimension $3$, the largest $[N/\log N]$ eigenvalues of $L$ account for half the trace in the limit.
+
+How much of this depends on the uniform ball? Let $\nu$ be a bounded density of compact support, let $F_\nu(x)=\int(x-y)|x-y|^{-3}d\nu(y)$ be its field, and put
+\[
+ M_\nu=\frac12\int b_\nu(x,y)b_\nu(x,y)^t\,d\nu(x)d\nu(y),\qquad
+ b_\nu(x,y)=(x-y)\times(F_\nu(x)-F_\nu(y)).
+\]
+The limit of $Q^tQ/N^2$ is $M_\nu$. We will see that $M_\nu=0$ characterizes the uniform laws on balls, with no regularity assumption on the support. Let now $c_\nu=\frac{4\pi}3\int\nu^2$, let $P_j$ have density proportional to $\nu^2$, with $E_j$ uniform on the sphere as before, and define
+\[
+ H_\nu=\sum_{j\ge1}\frac{W_\nu(P_j,E_j)}{\Gamma_j^{4/3}},\qquad
+ W_\nu(P,e)=2\left(\frac{c_\nu}2\right)^{4/3}\int((P-y)\times e)((P-y)\times e)^t\,d\nu(y).
+\]
+The factor $\nu^2$ appears because both members of a close pair must fall near the same point. With these marks we get the following extension of Theorem B.
+
+\begin{introthm}
+For independent positions of law $\nu$, as $N\to\infty$, we have
+\[
+ \left(\left(\frac{\lambda_j(L)}N\right)_{j\ge1},\ N^{1/3}\left(\frac{Q^tQ}{N^2}-M_\nu\right)\right)
+ \ \longrightarrow\
+ \left(\left(\frac{c_\nu}{\Gamma_j}\right)_{j\ge1},\ H_\nu\right)
+\]
+in law in $l^2(\mathbb N)\times\mathbb R^{3\times3}$.
+\end{introthm}
+
+Thus the close pairs are visible for every density, as the next term after $M_\nu$. In the directions where $M_\nu$ vanishes they give the leading term, and this changes the order of the error in the fitted rotation from $N^{-1}$ to $N^{-5/6}$.
+
+So far we have used derivatives at time $0$. Suppose instead that we take a second photograph. How long should we wait? The closest pairs have separation of order $N^{-2/3}$ and their masses are $1/N$. Their natural time scale is therefore $N^{-1/2}$. On this scale a close pair can already have passed pericenter several times.
+
+\begin{introthm}
+Let the positions be independent and uniform in $B$, let $|u|=1$ and $t>0$, and let $s^\pm$ be the squared distances for the initial velocities $\pm u\times X_i$. With probability tending to $1$ both motions exist without collision up to time $h=t/\sqrt N$, and
+\[
+ N^{4/3}\|s^-(h)-s^+(h)\|_2^2
+ \ \longrightarrow\ 2^{4/3}\sum_{j\ge1}f(t,(2\Gamma_j)^{1/3})^2\,u^tW(P_j,E_j)u
+\]
+in law, where $f(t,r)=2t\rho-r^{5/2}\sin\psi$, with $\psi+\sin\psi=4tr^{-3/2}$ and $\rho=r(1+\cos\psi)/2$.
+\end{introthm}
+
+Here $\rho$ is the rescaled length of the radial Kepler orbit starting at rest at rescaled separation $r$. Each pair enters through its own 2-body motion. Writing the limit as $\frac{16}9t^6u^tH(t)u$, we have $H(t)\to H$ almost surely as $t\to0$. Yet $H(t)$ has all exponential moments for every $t>0$. For large $t$ the fluctuations of $t^{2/3}H(t)$ are Gaussian, and we identify the 2 independent contributions to the Gaussian matrix.
+
+For a general density there is one more difficulty. The mean field can distinguish the 2 spins on its own. Its contribution to the squared norm is then of order $N^{-1}$, whereas that of the close pairs is of order $N^{-4/3}$. Can we still see the latter by subtracting just one number?
+
+\begin{introthm}
+Let the initial positions be independent with bounded density $\nu$ of compact support. Take the initial velocities $\pm u\times X_i$, with $|u|=1$, and put $h=t/\sqrt N$ for fixed $t>0$. With probability tending to $1$ both motions exist without collision up to $h$, and
+\[
+ N^{4/3}\left(\|s^-(h)-s^+(h)\|_2^2-\frac{16t^6}{9N}\,u^tM_\nu u\right)
+ \ \longrightarrow\
+ \left(\frac2{c_\nu}\right)^{4/3}
+ \sum_{j\ge1} f(t,r_j)^2\,u^tW_\nu(P_j,E_j)u
+\]
+in law, with $r_j=(2\Gamma_j/c_\nu)^{1/3}$ and the marks of Theorem D.
+\end{introthm}
+
+We obtain the same limit if we first subtract the predicted change in each squared distance and then take the squared norm. The agreement of these procedures depends on a cancellation between the mean field and the motion of the close pairs.
+
+The paper is organized as follows. Sections 1 and 2 deal with the observations and their ambiguities. In Sections 3 and 4 we study the trace and prove the joint limit. Section 5 concerns the 3 eigenvalues of the limiting matrix and the accuracy of reconstruction. In Sections 6 and 7 we change the density. Sections 8 and 9 deal with a single later observation. In Section 10 we subtract the contribution of the mean field. Section 11 contains numerical experiments.
+
+\section{Measuring rotation}
+
+Lagrange's idea was to follow the sides of a triangle and then to recover its motion. For a discussion in relation with Poincar\'e's question we refer to Barbour \cite{B}, pp.~582-583. The reduction of the general $N$-body problem by Albouy and Chenciner \cite{AC} gives matrix equations for the relative state. We will use the Wintner-Conley matrix in these equations. A related problem in signal processing is the reconstruction of relative velocities in a network without reference nodes, studied by Rajan, Leus and van der Veen \cite{R}.
+
+We work in $\mathbb R^3$, with observation time $0$ and equations
+\[
+ \ddot x_i=\frac1N\sum_{j\ne i}\frac{x_j-x_i}{|x_j-x_i|^3},\qquad
+ X_i=x_i(0),\qquad V_i=\dot x_i(0).
+\]
+Throughout the paper the $X_i$ are distinct. We identify 2 motions when one is obtained from the other by $x_i(t)\to Ux_i(t)+p+tq$ with $U\in O_3$. Thus a reflection is allowed and the direction of time is fixed. We call $X$ spatial when its affine span is $\mathbb R^3$.
+
+\begin{defn}
+For a spatial configuration $X$, put $r_{ij}=X_i-X_j$ and
+\[
+ L=\frac1N\sum_{i<j}|r_{ij}|^{-3}(e_i-e_j)(e_i-e_j)^t,\qquad
+ Z=LX,\qquad q_{ij}=r_{ij}\times(Z_i-Z_j).
+\]
+We write $Q$ for the matrix of size $\binom N2\times3$ with rows $q_{ij}^t$. It is the matrix of the response to rotation, with a factor $-4$ removed.
+\end{defn}
+
+Here $X_i,V_i,Z_i$ are vectors, and the matrices $X,V,Z$ have their transposes as rows. Our sign gives $L\ge0$. In the convention of Chenciner \cite{C}, Section 2, the Wintner-Conley endomorphism for equal masses is $-L/2$ on the space perpendicular to the constant vector. Write $\mathbf1$ for that vector and put
+\[
+ J=I-\frac1N\mathbf1\mathbf1^t,\quad Y=JX,\quad S=(s_{ij}),\quad s_{ij}(t)=|x_i(t)-x_j(t)|^2.
+\]
+Double centering gives $YY^t=-JS(0)J/2$. Consequently the positions can be determined up to an isometry. Fix one realization for the rest of the reconstruction.
+
+\begin{lem}
+For fixed spatial positions, all velocities giving the same first derivatives of the squared distances are of the form
+\[
+                  V_i'=V_i+b+u\times X_i
+\]
+for a fixed solution $V$ and arbitrary $b,u\in\mathbb R^3$.
+\end{lem}
+\begin{proof}
+Put $D=J(V'-V)$. Differentiation gives $DY^t+YD^t=0$. Project on the left onto the orthogonal complement of the column space of $Y$. Since $Y^t$ is onto, $D=Y\Omega$ for a matrix $\Omega$ of size $3$. Substitution gives $\Omega^t=-\Omega$. Thus $x^t\Omega=(u\times x)^t$ for a unique $u$. Undoing the centering gives $b$. The converse follows by taking the scalar product with $r_{ij}$.
+\end{proof}
+
+The remaining inverse problem is linear if we skip one derivative. Let $s'''(V)$ denote the column of third derivatives computed from the given configuration with velocities $V$.
+
+\begin{thm}\label{linear}
+Adding a rotation to arbitrary velocities gives
+\[
+ V'_i=V_i+u\times X_i\quad\Longrightarrow\quad
+ s'''(V')-s'''(V)=-4Qu.
+\]
+Thus if $Q$ has rank $3$, the positions and velocities can be recovered up to the stated equivalence from $s,s',s'''$ alone.
+\end{thm}
+\begin{proof}
+Let $\Delta$ in this proof denote the difference of the values at bodies $i,j$. Write $a=\ddot x(0)=-Z$ and $\dot a=x'''(0)$. We have
+\[
+ s_{ij}'''=6\Delta V\cdot\Delta a+2 r_{ij}\cdot\Delta\dot a,
+ \qquad \dot a=-\dot L X-LV .
+\]
+The entries of $\dot L$ are known from $s,s'$. They are unchanged under the added rotation. Thus the change of the jerk at body $i$ is $u\times a_i$. The 2 terms in the derivative change by $-6u\cdot q_{ij}$ and $2u\cdot q_{ij}$ respectively. This proves the formula. Choose one velocity matrix fitting $s'$ and solve for the rotation by the formula. Only the common boost remains. Uniqueness for the Newton equations gives the motion on its collision-free interval.
+\end{proof}
+
+We can express this test with the commutator in the reduction of Albouy and Chenciner. For the skew matrix $\Omega$ corresponding to $u$ as above, put $K=Y\Omega Y^t$. If $G(t)$ denotes the Gram matrix of the centered positions, we have
+\[
+                  G'''(V')-G'''(V)=2[L,K],\qquad [L,K]=LK-KL .
+\]
+Indeed, writing $G=YY^t$ along each motion, the changes of the 4 terms in the third derivative are $-LK,3LK,-3KL,KL$ in the order $Y'''Y^t,3Y''Y'^t,3Y'Y''^t,YY'''{}^t$. The correspondence between $S$ and $G$ is linear in both directions, since $s_{ij}=G_{ii}+G_{jj}-2G_{ij}$.
+
+\begin{thm}\label{plane}
+For spatial $X$ and $u\ne0$, one has
+\[
+ Qu=0\quad\Longleftrightarrow\quad
+                     Y(u^\perp)\subset\ker(L-\lambda I)
+                 \quad\text{for some }\lambda>0.
+\]
+In particular $Q$ has rank $3$ precisely when each eigenspace of $L$ meets the column space of $Y$ in dimension at most $1$.
+\end{thm}
+\begin{proof}
+We have $Qu=0$ precisely when $[L,K]=0$. The skew matrix $K$ has image $Y(u^\perp)$ of dimension $2$. On this plane it is a nonzero multiple of a quarter turn, and it vanishes on the orthogonal complement. A symmetric matrix commutes with $K$ precisely when it preserves this plane and acts there as a scalar. The scalar is positive since $\ker L=\mathbb R\mathbf1$. Finally $Y$ maps the planes of $\mathbb R^3$ bijectively to the planes in its column space.
+\end{proof}
+
+Repeated eigenvalues are of considerable interest for special configurations. For instance, Albouy and Sun \cite{AS} study eigenvalue inequalities at central configurations. For our sampling models, simplicity follows from an elementary argument.
+
+\begin{cor}\label{generic}
+If $N\ge4$ and the positions have a joint density, then almost surely
+\[
+                    \ker Q=\{0\}
+\]
+and the conclusion of Theorem~\ref{linear} holds simultaneously for all velocities.
+\end{cor}
+\begin{proof}
+Spatiality holds almost surely. The discriminant of the characteristic polynomial of $NL$ is real analytic on the connected open set of distinct positions. To see it is not identically zero, start with $2$ bodies. Given a configuration with simple spectrum, add a body going to infinity. In the limit all old positive eigenvalues remain simple and the zero has multiplicity $2$. At every finite distance the zero is simple by positivity of all edge weights. Thus for sufficiently large distance the 2 eigenvalues near zero are distinct too. This proves the assertion by induction and the zero set property of real analytic functions. Apply Theorem~\ref{plane}.
+\end{proof}
+
+\section{The 2 possible motions}
+
+What happens if one measures the second derivatives, in the usual order? Since the accelerations are given by the positions, we can compute the relative speeds from
+\[
+              |V_i-V_j|^2=\frac12 s_{ij}''+r_{ij}\cdot(Z_i-Z_j).
+\]
+The following description makes the remaining ambiguity quite explicit.
+
+\begin{thm}\label{twins}
+At fixed spatial positions there are at most $2$ velocity classes modulo boosts with given $s',s''$. If there are $2$, then after separate boosts they have the form
+\[
+            V_i^\pm=d X_i+w_i u\ \pm\ \frac12 u\times X_i
+\]
+for some $u\ne0$, $d\in\mathbb R$ and $w_i\in\mathbb R$. Conversely every such pair has the same $s',s''$. The third derivatives agree precisely when $Qu=0$.
+\end{thm}
+\begin{proof}
+The difference of the velocities can be taken to be $u\times X_i$. Let $A_i$ be their average. The relative speeds agree precisely when
+\[
+                   (u\times r_{ij})\cdot(A_i-A_j)=0
+                   \qquad(i<j).
+\]
+Project onto $u^\perp$. Every projected edge of positive length has its projected velocity difference parallel to it. Choose a triangle of noncollinear projected points. Closure around this triangle forces a common ratio $d$ on its $3$ edges. Each further projected point can be joined to 2 of the vertices by independent edges. These 2 lines determine its projected velocity as $d$ times its projected position plus the same translation. This works also at a repeated projected point. Removing the translation gives the formula.
+
+For uniqueness, fix the first velocity and suppose it has partners with rotation differences $u,u'$. After centering we have
+\[
+  JV=dY-\tfrac12 Y\Omega(u)+w u^t
+     =d'Y-\tfrac12 Y\Omega(u')+w' u'^t
+\]
+with centered columns $w,w'$. Multiply on the right by a nonzero $z$ perpendicular to both $u,u'$. By injectivity of $Y$ and skew symmetry we obtain $d=d'$ and $\Omega(u-u')z=0$. Thus $u-u'$ is parallel and perpendicular to $z$, so it vanishes. The converse follows from the same scalar products and the last assertion follows from Theorem~\ref{linear}.
+\end{proof}
+
+For a fixed spatial $X$, the exceptional centered velocities in the theorem are parametrized by $N+3$ numbers, fewer than the $3N-3$ available. This polynomial parametrization has image of Lebesgue measure zero. Thus when the velocities themselves have a density, second derivatives almost surely suffice. The point of the third derivative test is that it works uniformly over the velocities for generic positions, including for pure rotations.
+
+There is a useful way of describing the pairs that remain indistinguishable over an interval. We give it locally, on intervals where the positions stay spatial.
+
+\begin{prop}\label{histories}
+Suppose $2$ inequivalent Newtonian motions have identical mutual distances throughout such an interval. After centering and aligning them at a time $t_0$, there is a fixed axis such that in perpendicular and axial coordinates they have the form
+\[
+            x_i^\pm(t)=\big(r(t)R_{\pm\theta(t)}p_i,\ z_i(t)\big),
+       \qquad r^2\dot\theta=\text{constant}\ne0 ,
+\]
+where $p_i\in\mathbb R^2$ are fixed, $r>0$ and $R_\theta$ is planar rotation. Conversely, if one such motion is Newtonian, the other is Newtonian with the same distances.
+\end{prop}
+\begin{proof}
+Write the 2 centered configurations as $Y$ and $YU(t)$, where $U(t_0)=I$. The unique orthogonal matrix $U$ is smooth since it is obtained by a left inverse of $Y$. With $\Omega=\dot U U^t$, the 2 accelerations and their common $L(t)$ give
+\[
+                 2\dot Y\Omega+Y(\dot\Omega+\Omega^2)=0 .
+\]
+If $\Omega$ vanished at any time the aligned states would agree, contrary to uniqueness. At each time apply Theorem~\ref{twins} to the aligned velocities $\dot Y$ and $\dot Y+Y\Omega$. We get $\dot Y=dY-Y\Omega/2+w u^t$, with $u^t\Omega=0$. Consequently $\dot\Omega=-2d\Omega$. This fixes the axis. In its perpendicular plane the equation for $\dot Y$ integrates to a dilation with $\dot r/r=d$ and a rotation of angular velocity $-\Omega/2$ in row notation. Multiplication by $U$ reverses this rotation. The equation for $\Omega$ gives the constant in the statement.
+
+Conversely the planar acceleration in rotating coordinates has radial coefficient $\ddot r-r\dot\theta^2$ and transverse coefficient $2\dot r\dot\theta+r\ddot\theta=0$. Reversing $\theta$ preserves these equations, the axial accelerations and all distances. The 2 aligned velocities differ by a nonzero rotation, so the motions are inequivalent.
+\end{proof}
+
+For example, take a regular $(N-1)$-gon in a horizontal plane and one further body on the vertical axis through its center, at a different height. Give the polygon a rigid spin and start the last body at rest. By cyclic symmetry and uniqueness the polygon stays regular and horizontal with its center on the axis. Conservation of axial angular momentum gives the formula for $r^2\dot\theta$. Either direction of spin gives the same distance history. In particular there can be 2 answers to the reconstruction problem even when the answer to the prediction problem is unique.
+
+The polygon has a cyclic symmetry. In view of the eigenvalue test of Section 1 we can ask the following question.
+
+\begin{question}
+Which spatial Newtonian motions admit a fixed unit vector $u$ such that
+\[
+             Y(t)(u^\perp)\subset\ker(L(t)-\lambda(t)I)
+\]
+throughout an interval, with the transverse velocities of Proposition~\ref{histories}? Can this occur without a symmetry of the configuration up to permutation?
+\end{question}
+
+In the coordinates of Proposition~\ref{histories} we have
+\[
+ |x_i^\pm(t)-x_j^\pm(t)|^2
+   =r(t)^2|p_i-p_j|^2+\big(z_i(t)-z_j(t)\big)^2
+\]
+for any choice of the planar points $p_i$. The angle drops out. Can Newton's equations preserve this shape as the heights vary, even in the absence of symmetry?
+
+We leave this question open. For positions sampled from a joint density, almost surely every axis is visible. How much does the response vary from one axis to another? We begin with the spectrum of $L$.
+
+\section{How much of the trace comes from close pairs?}
+
+M\'ezard, Parisi and Zee \cite{MPZ} introduced a family of Euclidean random matrices of the form
+\[
+ M_{ij}=f(X_i-X_j)-v\delta_{ij}\sum_k f(X_i-X_k).
+\]
+They were interested among other things in vibrations of disordered solids. The value $v=1$ makes the row sums vanish. Bordenave \cite{Bo} discusses this choice and studies limiting spectral measures for $v=0$. In our problem $v=1$ and the function $f$ is singular. Setting $f(0)=0$ and $f(x)=|x|^{-3}$ elsewhere gives $M=-NL$. The singularity at the origin matters even when one only wants the order of the trace.
+
+\begin{defn}
+Let $X_i$ be independent and uniform in the unit ball of $\mathbb R^d$, and let $s>0$. Put
+\[
+ L_s=\frac1N\sum_{i<j}\frac{(e_i-e_j)(e_i-e_j)^t}{|X_i-X_j|^s},\qquad
+ F_k(s)=\frac{\lambda_1(L_s)+\ldots+\lambda_k(L_s)}{Tr(L_s)},
+\]
+where the eigenvalues are in decreasing order, including the zero at the end.
+\end{defn}
+
+The trace itself is a sum of powers of distances. Related statistics for geometric graphs are studied by Reitzner, Schulte and Th\"ale \cite{RST}. We want to know how much of this sum fits into a subspace of dimension $k$. The answer changes at $s=d$.
+
+\begin{thm}\label{fraction}
+Suppose $k\to\infty$, $k/N\to0$ and $\log k/\log N\to\alpha$. For fixed $s$,
+\[
+ F_k(s)\ \longrightarrow\
+ \begin{cases}
+  1&s>d,\\
+  \alpha/2&s=d,\\
+  0&s<d
+ \end{cases}
+ \quad\text{in probability}.
+\]
+More generally, with $s=d(1+\theta/\log N)$,
+\[
+ F_k(s)\ \longrightarrow\
+ \frac{\displaystyle\int_{2-\alpha}^2 e^{\theta u}\,du}
+      {\displaystyle\int_0^2 e^{\theta u}\,du}
+\]
+in probability for every fixed $\theta\in\mathbb R$.
+\end{thm}
+\begin{proof}
+Write $Z_{ij}=|X_i-X_j|^{-d}$ temporarily, $Z=Z_{12}$ and $p=s/d$. For $t\ge1$ a ball of radius $t^{-1/d}$ gives
+\[
+ P(Z>t\mid X_1)\le t^{-1},\qquad P(Z>t)=t^{-1}(1+O(t^{-1/d})).
+\]
+Indeed equality holds in the first estimate outside the boundary layer. For fixed $p<1$ retain first the weights $Z_{ij}^p\le M$. The resulting matrix has norm at most $M$ by comparison with the complete graph. The rest has expected trace at most $N E(Z^p\mathbf1_{Z^p>M})$, which divided by $N$ tends to zero as $M$ increases. Since $Tr(L_s)\ge (N-1)2^{-s}$, the bound $kM$ for the first part proves the result.
+
+For fixed $p>1$ or $p=1+\theta/\log N$, split $L_s=B+C$ according to $Z_{ij}\le T$ or $Z_{ij}>T$, with
+\[
+ b=\min(\sqrt{k},\log N),\qquad T=N^2b/k,\qquad U=N^2\log N.
+\]
+There are at most $k/(2b)$ large edges in expectation, and the probability that any $Z_{ij}>U$ is at most $1/(2\log N)$. Thus with probability tending to one, $C$ has rank at most $k$ and we may truncate at $U$. Writing $S_k$ for the sum of the top $k$ eigenvalues, the variational principle gives
+\[
+ Tr(C)\le S_k(L_s)\le Tr(C)+S_k(B),\qquad S_k(B)\le\sqrt{kTr(B^2)},
+\]
+where the last inequality follows by Cauchy-Schwarz.
+
+For fixed $p>1$, $E(Tr(B))=O(NT^{p-1})=o(N^{2p-1})$. On the other hand
+\[
+ \lim_{\varepsilon\downarrow0}\limsup_N P\left(\max_{i<j}Z_{ij}\le\varepsilon N^2\right)=0 .
+\]
+Indeed the count above $\varepsilon N^2$ has mean tending to $1/(2\varepsilon)$ and variance at most its mean plus $O(1/(N\varepsilon^2))$. For this last bound, disjoint pairs are independent and for pairs sharing one vertex we condition on that vertex. Now $Tr(L_s)\ge 2(\max Z_{ij})^p/N$ gives $Tr(B)/Tr(L_s)\to0$ in probability.
+
+In the remaining case $Z^p\le C_\theta Z$ on $2^{-d}\le Z\le U$. Conditionally on one endpoint, the weight truncated at $T$ has first and second moments $O(\log N)$ and $O(T)$. Expanding the diagonal squares and adding the off-diagonal squares gives
+\[
+ E(Tr(B^2))=O(T+N\log^2 N),\qquad
+ \frac{E(S_k(B)^2)}{(N\log N)^2}
+ =O\left(\frac b{\log^2 N}+\frac kN\right)=o(1).
+\]
+For $a=0,T$ put $D=Z^p\mathbf1_{a<Z\le U}$, and write $D_{ij}$ for its copies on the edges. Integration of the tail and the same count of pairs give
+\[
+ \frac{E(D)}{\log N}=\int_{\log(1\vee a)/\log N}^{2}e^{\theta u}\,du+o(1),\qquad
+ Var\left(\frac2N\sum_{i<j}D_{ij}\right)=O(U+N\log^2 N).
+\]
+Indeed the boundary terms in integration by parts are bounded and the integral has leading term $\int_{1\vee a}^U p t^{p-2}dt$. Use $t=N^u$. Since $\log T/\log N\to2-\alpha$, the traces of $L_s,C$ divided by $N\log N$ converge in probability to the 2 integrals in the denominator and numerator respectively. This proves the formula.
+\end{proof}
+
+For $k=[N/\log N]$ the expression in the theorem is $(1+e^{-\theta})^{-1}$. In particular, keeping the inverse cube weight in all dimensions, we have
+\[
+ \begin{array}{c|ccc}
+ d&2&3&4\\ \hline
+ \lim F_k(3)&1&1/2&0 .
+ \end{array}
+\]
+The 3-dimensional case has $Tr(L)/(N\log N)\to2$ in probability. Its largest eigenvalue, as we will see, is of order $N$. Thus even a very large individual eigenvalue accounts for a vanishing fraction of the trace. The situation for the rotation test is quite different.
+
+\section{A joint limit for 2 random matrices}
+
+We return to dimension $3$, with $X_i$ independent and uniform in the unit ball $B$, and write $\mu$ for their law. We use $L=L_3$, $Z=LX$ and the matrix $Q$ of Section 1. Put
+\[
+                        H_N=N^{-5/3}Q^tQ .
+\]
+At the scale of the largest eigenvalues one can retain a finite number of exceptional pairs and estimate the rest in quadratic mean. A related strategy for matrices with independent entries above the diagonal is used by Auffinger, Ben Arous and P\'ech\'e \cite{ABP}. Close pairs also occur in the study of random dipole interactions by Scholak, Wellens and Buchleitner \cite{SWB}. Here the diagonal of $L$ depends on all the edges at a vertex. There is also a dependence between the large entries of $L$ and the matrix $X$ on which it acts.
+
+\begin{lem}\label{points}
+For $i<j$ form the points
+\[
+                  (P,z)=(X_i,N^{2/3}(X_i-X_j)).
+\]
+On each region $|z|\le R$ their point process converges in law to a Poisson process with intensity $dP\,dz/(2|B|^2)$ on $B\times\mathbb R^3$. With probability tending to one the retained pairs are disjoint.
+\end{lem}
+\begin{proof}
+This is the marked version of the short distance calculation of Schulte and Th\"ale \cite{ST}. For completeness, on changing variables from $X_j$ to $z$ one obtains the factor $N^{-2}$ and the restriction $P-N^{-2/3}z\in B$, which disappears almost everywhere. The unordered pair count gives the factor $1/2$.
+
+For a fixed factorial moment of order $m$, the ordered lists of disjoint pairs number $N(N-1)\ldots(N-2m+1)/2^m$. Independence therefore gives the product intensity in the limit. A list with $v$ vertices and $l$ connected components contributes at most $O_{R,m}(N^{2l-v})$ after summing over labels. Indeed, following a spanning forest requires $v-l$ points to lie in balls of volume $O_R(N^{-2})$. Any shared vertex forces $v>2l$. This proves convergence of the joint factorial moments of counts in disjoint continuity sets, which determine the Poisson law. The same bound with 2 intersecting pairs proves the last assertion.
+\end{proof}
+
+Write $z=re$ and make the change of variables $\gamma=r^3/2$. In these coordinates the intensity becomes
+\[
+             d\mu(P)\,d\sigma(e)\,\frac32 r^2dr
+             =d\mu(P)\,d\sigma(e)\,d\gamma ,
+\]
+where $\sigma$ is uniform probability on the sphere. Thus, in increasing order of $r$, the values of $\gamma$ are the arrival times $\Gamma_j$ of a process of rate $1$, with independent marks $(P_j,E_j)$ of law $\mu\otimes\sigma$. These marks are independent of the times.
+
+\begin{thm}\label{joint}
+For $W(P,e)=2^{-1/3}((P\times e)(P\times e)^t+(I-ee^t)/5)$ we have
+\[
+ \left(\left(\frac{\lambda_j(L)}N\right)_{j\ge1},H_N\right)
+ \ \longrightarrow\
+ \left(\left(\Gamma_j^{-1}\right)_{j\ge1},\
+             H=\sum_{j\ge1}\Gamma_j^{-4/3}W(P_j,E_j)\right)
+\]
+in law in $l^2(\mathbb N)\times\mathbb R^{3\times3}$, where we append zeros to the finite spectrum. In particular $P(\lambda_1(L)\le Nx)\to e^{-1/x}$ for $x>0$.
+\end{thm}
+\begin{proof}
+Fix $R>0$ and keep the edges of length at most $a=RN^{-2/3}$. Write $L=L^{(R)}+B_N$ with $L^{(R)}$ on these short edges. We can first restrict to samples on which no rescaled length $r$ is less than $\varepsilon$. The discarded probability is at most $\varepsilon^3/2$ by the union bound. The number of retained pairs is tight for fixed $R$.
+
+\emph{The spectrum.} On disjoint edges the vectors $(e_i-e_j)/\sqrt2$ are orthonormal. The corresponding eigenvalues of $L^{(R)}/N$ are
+\[
+                \frac2{N^2|X_i-X_j|^3}=\frac2{r^3}=\gamma^{-1}.
+\]
+All others vanish. For $B_N$ we use the conditional moment estimates of Section 3 with cutoff $N^2/R^3$. They give
+\[
+                  E\left(\left\|\frac{B_N}N\right\|_F^2\right)
+                  \le C\left(R^{-3}+\frac{\log^2 N}N\right)
+\]
+for fixed $R\ge1$ and sufficiently large $N$, where $\|\ \|_F$ is the Frobenius norm. The Hoffman-Wielandt inequality \cite{HW} bounds the squared $l^2(\mathbb N)$ distance between the ordered spectra by the quantity inside the expectation.
+
+\emph{The response of one pair.} For a matrix $D$ of vector rows write $Q(D)$ for the matrix with rows given by $r_{ij}\times(D_i-D_j)$. Thus $Q=Q(Z)$ and $Q(X)=0$. An isolated short pair with coordinates $(P,re)$ contributes opposite rows
+\[
+                          \pm N^{1/3}e/r^2
+\]
+to $L^{(R)}X$. Its internal row in $Q(L^{(R)}X)$ vanishes. The signal comes from the distances of its 2 members to the other bodies.
+
+Consider $N^{-5/3}Q(L^{(R)}X)^tQ(L^{(R)}X)$. With the cutoffs fixed, the rows joining 2 retained pairs contribute a quantity tending to zero in probability, since each squared row is $O_\varepsilon(N^{2/3})$ and the number of such rows is tight. For a retained pair the rows joining it to ordinary bodies give, up to an error tending to zero in probability,
+\[
+ \begin{aligned}
+ \frac2{r^4}\int_B ((P-y)\times e)((P-y)\times e)^t\,d\mu(y)
+ &=\frac2{r^4}\left((P\times e)(P\times e)^t+\frac{I-ee^t}{5}\right)\\
+ &=\gamma^{-4/3}W(P,e).
+ \end{aligned}
+\]
+Indeed the empirical mean and second moment converge to $0$ and $I/5$. These suffice uniformly in bounded $P,e$, since the integrand is quadratic. Deleting the tight number of retained endpoints does not change these moments in the limit. Both endpoints converge to the same location on the original scale.
+
+\emph{The field of the other bodies.} Newton's shell theorem gives
+\[
+             \int_B\frac{x-y}{|x-y|^3}\,d\mu(y)=x\qquad(x\in B).
+\]
+Equivalently, the field is radial and only the mass $|x|^3$ inside the sphere of radius $|x|$ contributes. This is the reason for subtracting $X$ before estimating the error. For $D=B_NX-X$ we have, uniformly in $X_i$,
+\[
+ |E(D_i\mid X_i)|\le C(a+1/N),\qquad
+ E\big(|D_i-E(D_i\mid X_i)|^2\mid X_i\big)\le\frac C{Na}.
+\]
+The bias bound follows by integrating $|x-y|^{-2}$ over the omitted ball and accounting for the missing self term. The variance bound follows from conditional independence and the integral of $r^{-4}$ with volume element $4\pi r^2dr$ for $r>a$. Therefore
+\[
+ N^{-2/3} E(\|D\|_F^2)\le C/R+o_N(1),\qquad
+ \|Q(D)\|_F^2\le4\sum_{i<j}|D_i-D_j|^2\le4N\|D\|_F^2 .
+\]
+In particular $N^{-5/6}(Q-Q(L^{(R)}X))$ is small in Frobenius norm in probability as $N$ and then $R$ increase.
+
+For fixed cutoffs the 2 limits use the same pairs by Lemma~\ref{points}. Let $\varepsilon$ decrease to zero. Then let $R$ increase to infinity. The limiting series converge almost surely since $\Gamma_j/j\to1$ and $W$ is bounded. In particular the norms of the scaled truncated response matrices are tight in the iterated limit, by taking the trace of their Gram matrices. The estimate
+\[
+ \|A^tA-C^tC\|_F\le(\|A\|_F+\|C\|_F)\|A-C\|_F
+\]
+now permits the removal of the truncation in the Gram matrices as well. This proves joint convergence. Finally $P(\Gamma_1\ge1/x)=e^{-1/x}$.
+\end{proof}
+
+A way of reading this result is to condition on the limiting spectrum. For a generic mark $(P,e)$, averaging over $P$ first gives
+\[
+ E(W(P,e)\mid e)=2^{-1/3}\frac25(I-ee^t).
+\]
+Consequently, in the sense of quadratic forms,
+\[
+ E(H\mid \Gamma_1,\Gamma_2,\ldots)=\frac{4}{15\cdot2^{1/3}}\sum_{j\ge1}\Gamma_j^{-4/3}I .
+\]
+The conditional mean is isotropic. The matrix itself still depends on the directions and locations of the close pairs. Even with the entire limiting spectrum specified, the conditional variance in any fixed unit direction is strictly positive.
+
+\section{The most and the least visible axes}
+
+We study the random matrix
+\[
+ H=\sum_{j\ge1}\Gamma_j^{-1/\beta}W_j,\qquad
+ \beta=\frac34,\qquad
+ W_j=2^{-1/3}\left((P_j\times E_j)(P_j\times E_j)^t+\frac{I-E_jE_j^t}{5}\right)
+\]
+with the independent marks of Section 4. We denote a single copy by $W$ and its direction by $e$. Each $W$ has rank $2$, with kernel $\mathbb R e$. Thus the first 2 terms already have positive definite sum almost surely. We put
+\[
+                h_+=\lambda_{\max}(H),\qquad h_-=\lambda_{\min}(H).
+\]
+We first record the scalar laws. The series is an example of a LePage series on a convex cone, as studied by Davydov, Molchanov and Zuyev \cite{DMZ}.
+
+\begin{prop}\label{stable}
+For any symmetric $T\ge0$ we have
+\[
+ E\big(\exp(-Tr(TH))\big)=
+ \exp\left(-\Gamma(1-\beta)E\big((Tr(TW))^\beta\big)\right).
+\]
+In particular $H$ is strictly stable of index $\beta$ and for any unit vector $u$,
+\[
+ E\big(\exp(-t u^tHu)\big)=\exp(-ct^{3/4}),\qquad
+ c=\Gamma(1/4)E\big((u^tWu)^{3/4}\big)
+\]
+for $t\ge0$, with $c$ independent of $u$.
+\end{prop}
+\begin{proof}
+Writing $w=\gamma^{-1/\beta}$ gives intensity $\beta w^{-1-\beta}dw$ for the weights. The Laplace functional of the Poisson process gives the formula by integrating
+\[
+            \int_0^\infty(1-e^{-wa})\beta w^{-1-\beta}\,dw
+                         =\Gamma(1-\beta)a^\beta\qquad(a\ge0).
+\]
+Superposition of $m$ independent copies multiplies the intensity by $m$, or equivalently scales $H$ by $m^{1/\beta}$. Rotational invariance gives the last assertion.
+\end{proof}
+
+All directions taken separately have the same stable law. If we can choose the direction after seeing the bodies, both the upper and the lower tails become relevant.
+
+\begin{thm}\label{tails}
+Let $W_1,W_2$ be independent copies of $W$. As $t\to\infty$,
+\[
+ \begin{aligned}
+ P(h_+>t)&\sim C_+t^{-\beta}, & C_+&=E(\|W\|^\beta),\\
+ P(h_->t)&\sim C_-t^{-2\beta},&
+ C_-&=\frac12\int_0^1 E\left(\lambda_{\min}(v^{-1/\beta}W_1+W_2)^{2\beta}\right)dv .
+ \end{aligned}
+\]
+Here $\|\ \|$ is operator norm, both constants are finite and positive, and $E(h_-^{-p})<\infty$ for every $p>0$.
+\end{thm}
+\begin{proof}
+Write $S_m$ for the sum of the first $m$ terms of $H$. Since $\Gamma_j$ has the gamma law of shape $j$ and rate $1$,
+\[
+ \left(E\big(\Gamma_j^{-p/\beta}\big)\right)^{1/p}
+       =\left(\frac{\Gamma(j-p/\beta)}{\Gamma(j)}\right)^{1/p}
+       =O(j^{-1/\beta})\qquad(j>p/\beta).
+\]
+It follows by the triangle inequality that $E(\|H-S_1\|)<\infty$ and $E(\|H-S_2\|^2)<\infty$. The first term alone has
+\[
+ P(\|S_1\|>t)=E\left(1-\exp(-t^{-\beta}\|W_1\|^\beta)\right)
+             \sim C_+t^{-\beta}.
+\]
+Thus the first tail follows by bounding the remainder at level $\varepsilon t$ and then letting $\varepsilon$ decrease to zero.
+
+For $h_-$ we need 2 terms. The ratio $v=\Gamma_1/\Gamma_2$ is uniform on $(0,1)$ and independent of $\Gamma_2$. Put $D=\lambda_{\min}(v^{-1/\beta}W_1+W_2)$. Testing on the kernel of $W_1$ gives $0<D\le\|W_2\|$ almost surely. Since $P(\Gamma_2\le y)\sim y^2/2$ at zero,
+\[
+ P(\lambda_{\min}(S_2)>t)=P\big(\Gamma_2<t^{-\beta}D^\beta\big)
+                 \sim \tfrac12 t^{-2\beta}E(D^{2\beta}).
+\]
+This time the remainder probability is $O_\varepsilon(t^{-2})$, giving the second tail.
+
+For the inverse moments, pair the successive directions and take the first index $j$ with $|E_{2j-1}\cdot E_{2j}|\le1/2$. This index is geometric with parameter $1/2$ and independent of the arrival times. For unit $e,f$ one has
+\[
+                   2I-ee^t-ff^t\ge (1-|e\cdot f|)I .
+\]
+Thus $h_-\ge 2^{-1/3}\Gamma_{2j}^{-1/\beta}/10$. The random arrival time on the right has moments of every positive order, which proves the assertion.
+\end{proof}
+
+A large value of $h_+$ need not come with a large value of $h_-$. The ratio admits an exact tail constant. We give the proof since the dependence between the 2 eigenvalues matters here.
+
+\begin{thm}\label{condition}
+For any fixed unit vector $u$ one has
+\[
+ \lim_{t\to\infty}t^\beta P(h_+/h_->t)
+ =\frac{\sin(\pi\beta)}{\pi\beta}
+         \frac{E(\|W\|^\beta)}{E((u^tWu)^\beta)}
+ =0.56875\ldots ,
+\]
+where the ratio $h_+/h_-$ is the square of the limiting condition number of $Q$.
+\end{thm}
+\begin{proof}
+Fix $\delta>0$. The expected number of weights exceeding $\delta t$ is $(\delta t)^{-\beta}$. The error in counting samples with such a weight once for each such weight is $O_\delta(t^{-2\beta})$, by the second factorial moment. The Poisson insertion formula computes the resulting count with the ratio test imposed. After multiplication by $t^\beta$ it gives
+\[
+ \int_\delta^\infty P\left(
+       \frac{\lambda_{\max}(H+tyW)}{\lambda_{\min}(H+tyW)}>t
+                   \right)\beta y^{-1-\beta}\,dy ,
+\]
+where $H$ is independent of the inserted mark. This is the Mecke formula \cite{LP}. After singling out a point above the cutoff, the other points form a Poisson process with the same intensity.
+
+For fixed $y>0$ the numerator divided by $t$ tends to $y\|W\|$. The denominator tends to $e^tHe$. Indeed testing on $e$ gives the upper bound, and any limiting minimizing vector must belong to the kernel of $W$. Dominated convergence applies since equality in the limiting test occurs at only one $y$ for fixed $H,W$.
+
+On the event that all weights are at most $\delta t$, bound the numerator by the sum of the norms. In each summand delete that point from the denominator, which only increases the bound. Markov's inequality and the same insertion formula bound the omitted probability by
+\[
+ \frac{E(\|W\|)E(h_-^{-1})}{t}
+        \int_0^{\delta t}w\beta w^{-1-\beta}\,dw
+       =O(\delta^{1-\beta}t^{-\beta}).
+\]
+For the integral down to zero one may first count summands above a positive cutoff and use monotone convergence. Letting $\delta$ decrease to zero, we obtain the constant $E(\|W\|^\beta)E((u^tHu)^{-\beta})$ by isotropy. Integrating the scalar Laplace transform against $t^{\beta-1}/\Gamma(\beta)$ gives $1/(c\Gamma(1+\beta))$ for the second factor. Euler's reflection formula gives the result.
+\end{proof}
+
+For the numerical value, the projection of $P$ onto a fixed axis has density $3(1-z^2)/4$ on $[-1,1]$, and $|u\cdot e|$ is uniform on $[0,1]$. Resolving $P$ along $e\times u$ and using cylindrical coordinates for $|P\times e|$ gives
+\[
+ \begin{aligned}
+ 2^{1/4} E((u^tWu)^\beta)
+ &=\int_0^1(1-z^2)^\beta dz\int_0^1\frac32(1-y^2)(1/5+y^2)^\beta dy,\\
+ 2^{1/4} E(\|W\|^\beta)&=\int_0^1 3z^2(6/5-z^2)^\beta dz .
+ \end{aligned}
+\]
+In the last integral we used $z=\sqrt{1-|P\times e|^2}$. These formulas give $c=1.07657974\ldots$.
+
+\begin{cor}\label{noise}
+Take independent uniform positions in $B$. Suppose $s,s'$ are exact and the column $s'''$ has independent centered Gaussian errors of variance $\sigma^2$, independent of the configuration. The least squares estimate of the missing rotation satisfies
+\[
+            N^{5/6}(\widehat u-u)
+               \ \longrightarrow\ \frac{\sigma}{4}H^{-1/2}g
+\]
+in law, where $g$ is a standard Gaussian vector in $\mathbb R^3$ independent of $H$. The limiting vector has moments of every positive order.
+\end{cor}
+\begin{proof}
+Fix a reference solution of the first derivative equations using only the exact data, and express the true velocities relative to it. The design matrix is $-4Q$, so the conditional covariance of the scaled error is $\sigma^2 H_N^{-1}/16$. Apply Theorem~\ref{joint}, continuity of inversion at positive definite matrices, and Theorem~\ref{tails}.
+\end{proof}
+
+The moment statement concerns the limit. No uniform integrability of the finite sample errors is used. For comparison, the smallest root mean square change per pair under a unit rotation is
+\[
+ \min_{|u|=1}\frac{4|Qu|}{\sqrt{\binom N2}}
+       =\frac{4N^{5/6}}{\sqrt{\binom N2}}\sqrt{\lambda_{\min}(H_N)} .
+\]
+Multiplication by $N^{1/6}$ therefore gives the limit $4\sqrt{2h_-}$ in law. Independent errors benefit from averaging over the observations. Correlated errors, for instance those obtained by differentiating a common set of position measurements, require a separate analysis.
+
+\section{Changing the density}
+
+How special is the uniform ball? We first look at a fixed distribution $\nu$ of bounded density supported in the unit ball $B$ of $\mathbb R^3$. Let
+\[
+ F_\nu(x)=\int_B\frac{x-y}{|x-y|^3}\,d\nu(y),\qquad
+ b_\nu(x,y)=(x-y)\times(F_\nu(x)-F_\nu(y)).
+\]
+The field is bounded, since the singularity is integrable. We continue to use independent positions and equal masses.
+
+\begin{prop}\label{ordinary}
+For independent positions of law $\nu$ we have
+\[
+        \frac{Q^tQ}{N^2}\ \longrightarrow\
+        \frac12\int_{B\times B}b_\nu(x,y)b_\nu(x,y)^t\,d\nu(x)d\nu(y)
+\]
+in probability. If $\nu$ is radial, with $R,S$ independent copies of the radius and $g(r)=\nu(\{|x|\le r\})/r^3$, the limit is $\kappa I$ with
+\[
+              \kappa=\frac19 E\big((g(R)-g(S))^2R^2 S^2\big).
+\]
+Among radial laws with density positive almost everywhere on $B$, this vanishes only for the uniform law.
+\end{prop}
+\begin{proof}
+Truncate the field at distance $a=N^{-3/4}$. The probability of removing any pair is $O(N^2a^3)=o(1)$. The bias and variance bounds from Section 4, with $F_\nu(X_i)$ in place of $X_i$, show that the expected squared error of the truncated field per body is $O((a+1/N)^2+1/(Na))=o(1)$. Thus $N^{-1}\sum_i|Z_i-F_\nu(X_i)|^2\to0$ in probability. The bound on $Q(D)$ in Section 4 and the law of large numbers for the bounded pair kernel give the first assertion. For the latter law, only $O(N^3)$ pairs of summands can have nonzero covariance.
+
+In the radial case $F_\nu(x)=g(|x|)x$. The cross product is $(g(|x|)-g(|y|))x\times y$. For independent uniform directions the mean squared length of their cross product is $2/3$, and its second moment matrix is $2I/9$ by symmetry. This gives the formula. If $\kappa=0$, then $g$ is constant almost everywhere for the radius law. Under the positivity hypothesis continuity on $(0,1]$ makes it identically $1$.
+\end{proof}
+
+We now perturb the uniform law $\mu$. Let $b$ be a bounded real function on $[0,1]$, with $\int_0^1 3r^2b(r)dr=0$. Define
+\[
+ g_b(r)=\frac3{r^3}\int_0^r s^2 b(s)\,ds,\qquad
+ \kappa_b=\frac19 E\big((g_b(R)-g_b(S))^2R^2S^2\big)
+\]
+using independent radii of the \emph{uniform} ball. Then $\kappa_b>0$ whenever $b$ is nonzero on a set of positive measure, by the same argument and differentiation of the integral.
+
+\begin{thm}\label{change}
+Let the positions be independent with common law
+\[
+        d\mu_N(x)=(1+\delta_N b(|x|))d\mu(x),\qquad
+                 N^{1/6}\delta_N\longrightarrow\tau\in\mathbb R.
+\]
+Then the joint convergence of Theorem~\ref{joint} holds with the same limiting spectrum and with the limiting response matrix replaced by $H+\tau^2\kappa_b I$.
+\end{thm}
+\begin{proof}
+The density ratios tend uniformly to $1$, so each fixed factorial moment calculation in Lemma~\ref{points} has the same limit. The spectral estimates hold with uniform constants and the empirical first 2 moments have the same limits as before. By the shell theorem the mean field evaluated at $X_i$ is
+\[
+                    X_i+\delta_N g_b(|X_i|)X_i .
+\]
+Here the mean field refers to integration against one independent point. The factor $(N-1)/N$ in the actual conditional expectation is absorbed in the bias estimate.
+
+Write $D_i=g_b(|X_i|)X_i$. With the cutoffs of Section 4 the new contribution to the scaled response is $\delta_N N^{-5/6}Q(D)$. Its Gram matrix tends in probability to $\tau^2\kappa_b I$ by the bounded pair calculation, since $N^{1/3}\delta_N^2\to\tau^2$. The close pairs give the same random matrix as before. For clarity, before scaling, $Q(L^{(R)}X)$ has at most $O_P(N)$ nonzero rows of size $O_P(N^{1/3})$ for fixed cutoffs. The rows of $\delta_N Q(D)$ are $O(N^{-1/6})$. The mixed product after scaling has norm
+\[
+                  O_P(N^{-5/3}N N^{1/3}N^{-1/6})=O_P(N^{-1/2}).
+\]
+The remaining field has the same estimate as in Theorem~\ref{joint} after subtraction of the new mean field. Removing the cutoffs proves the claim.
+\end{proof}
+
+For instance $b(r)=1-4r/3$ gives $g_b(r)=1-r$. Using $E(R^m)=3/(m+3)$ one finds
+\[
+        \kappa_b=\frac29\big(E(R^4)E(R^2)-E(R^3)^2\big)=\frac1{630}.
+\]
+Thus in this example the whole limiting spectrum of $L/N$ is unchanged while each of the $3$ limiting response eigenvalues increases by $\tau^2/630$. A description of the rotation test from the eigenvalues alone would miss this change.
+
+\section{Arbitrary densities in space}
+
+We now take for $\nu$ any probability measure on $\mathbb R^3$ with a bounded density of compact support, also denoted $\nu$. The positions are independent of law $\nu$, and $F_\nu,b_\nu$ are as in Section 6, with integrals over $\mathbb R^3$. Put
+\[
+ M_\nu=\frac12\int b_\nu(x,y)b_\nu(x,y)^t\,d\nu(x)d\nu(y),\qquad
+ c_\nu=\frac{4\pi}3\int_{\mathbb R^3}\nu(x)^2dx.
+\]
+Thus $c_\nu=1$ for the uniform ball. Proposition~\ref{ordinary}, which extends at once to compact supports, says that $Q^tQ/N^2$ converges to $M_\nu$. What is the next term? Let $\Gamma_j$ be as before, let $E_j$ be uniform on the unit sphere, and let $P_j$ have density proportional to $\nu^2$, all independent. Define
+\[
+ W_\nu(P,e)=2\left(\frac{c_\nu}2\right)^{4/3}\int((P-y)\times e)((P-y)\times e)^t\,d\nu(y),\qquad
+ H_\nu=\sum_{j\ge1}\frac{W_\nu(P_j,E_j)}{\Gamma_j^{4/3}}.
+\]
+We let $(P,E)$ denote a copy of the marks. For the uniform ball $W_\nu$ and $H_\nu$ are the $W$ and $H$ of Section 4.
+
+Since $\nu$ is not carried by a plane, there is a constant $m>0$ with $\int(n\cdot(y-p))^2d\nu(y)\ge m$ for all unit vectors $n$ and all $p$. Consequently $W_\nu(P,e)$ has kernel $\mathbb Re$ and $W_\nu(P,e)\ge 2(c_\nu/2)^{4/3}m(I-ee^t)$. In particular the series converges almost surely to a positive definite matrix.
+
+\begin{thm}\label{universal}
+For independent positions of law $\nu$, as $N\to\infty$,
+\[
+ \left(\left(\frac{\lambda_j(L)}N\right)_{j\ge1},\ N^{1/3}\left(\frac{Q^tQ}{N^2}-M_\nu\right)\right)
+ \ \longrightarrow\
+ \left(\left(\frac{c_\nu}{\Gamma_j}\right)_{j\ge1},\ H_\nu\right)
+\]
+in law in $l^2(\mathbb N)\times\mathbb R^{3\times3}$.
+\end{thm}
+\begin{proof}
+\emph{The close pairs.} In Lemma~\ref{points} the change of variables gives the density $(1-1/N)\nu(P)\nu(P-N^{-2/3}z)/2$ for the intensity. Translations are continuous in quadratic mean, so the limit is $\nu(P)^2dPdz/2$, and the rest of the proof applies as it stands. With $z=re$ and $\gamma=c_\nu r^3/2$ we obtain arrival times of rate $1$, with the marks $(P_j,E_j)$ above, and the eigenvalue $2/r^3$ of a pair equals $c_\nu/\gamma$.
+
+\emph{The fluctuation.} Let $F(X)$ be the matrix with rows $F_\nu(X_i)$ and put $D=Z-F(X)$. With the notation of Section 4 we have $Q=Q_0+Q(D)$, where $Q_0$ has the rows $b_\nu(X_i,X_j)$, and
+\[
+ D=L^{(R)}X+D',\qquad D'=B_NX-F(X).
+\]
+The bias and variance bounds for $D'$, and the estimate of $B_N/N$, hold as before, since the density is bounded. Thus the proof of Theorem~\ref{joint} applies to $Q(D)$. A retained pair now contributes, through its rows to the other bodies,
+\[
+ \frac2{r^4}\int((P-y)\times e)((P-y)\times e)^t\,d\nu(y)=\gamma^{-4/3}W_\nu(P,e).
+\]
+It follows that $N^{-5/3}Q(D)^tQ(D)$ converges in law to $H_\nu$, jointly with the spectrum. For later use, taking $R=1$ we also see that $\|D\|_F=O_P(N^{1/3})$.
+
+\emph{The other terms.} The entries of $Q_0^tQ_0$ are sums over pairs of a bounded kernel, so by Hoeffding's variance computation \cite{Ho} we have $Q_0^tQ_0=N^2M_\nu+O_P(N^{3/2})$. It remains to show that $Q_0^tQ(D)=O_P(N^{3/2})$. Fix 2 coordinate indices $\alpha,\beta$ and put
+\[
+ g(x,y)=b_\nu^\alpha(x,y)\,e_\beta\times(x-y).
+\]
+Since $b_\nu$ is symmetric, $g$ is antisymmetric, and so
+\[
+ (Q_0^tQ(D))_{\alpha\beta}=\sum_{i<j}g(X_i,X_j)\cdot(D_i-D_j)=\sum_iD_i\cdot\sum_{j\ne i}g(X_i,X_j).
+\]
+The inner sum is $(N-1)G(X_i)+R_i$, where $G(x)=\int g(x,y)d\nu(y)$. Conditionally on $X_i$ the vector $R_i$ is a sum of $N-1$ independent bounded centered terms. Hence $E|R_i|^2\le CN$, and $\sum_iD_i\cdot R_i=O_P(N^{4/3})$.
+
+It remains to see that $\sum_iG(X_i)\cdot D_i=O_P(N^{1/2})$. With $K(z)=z/|z|^3$ and $F_\nu=K*\nu$, this sum equals
+\[
+ \frac1N\sum_{i<j}(G(X_i)-G(X_j))\cdot K(X_i-X_j)-\sum_iG(X_i)\cdot F_\nu(X_i).
+\]
+For $d=|x-y|<1/2$ we have
+\[
+ |F_\nu(x)-F_\nu(y)|\le C d(1+|\log d|).
+\]
+Indeed the ball of radius $2d$ about $x$ costs $O(d)$ by direct integration. Outside it we integrate a bound $Cd|x-z|^{-3}$ for the difference of the kernels. The same modulus holds for $G$ on the support. Hence the pair kernel in the preceding sum is square integrable, since it is bounded by $C(1+|\log d|)/d$ at small distances. After division by $N$ the variance of the pair sum is $O(N)$, by counting overlapping pairs. The single sum has variance $O(N)$ as well. The expectation of their difference is $-E(G(X_1)\cdot F_\nu(X_1))$, by antisymmetry of $K$. This proves the claim and the theorem.
+\end{proof}
+
+The second term is seen at the leading scale in the directions where $M_\nu$ vanishes. Let $\mathcal K=\ker M_\nu$, let $\Pi$ be the orthogonal projection onto $\mathcal K$, and put $D_N=N^{-1}(I-\Pi)+N^{-5/6}\Pi$.
+
+\begin{cor}\label{twoscales}
+Jointly with the spectrum, $D_NQ^tQD_N$ converges in law to $M_\nu+\Pi H_\nu\Pi$, which is positive definite almost surely. Under the noise assumptions of Corollary~\ref{noise} we have
+\[
+ D_N^{-1}(\widehat u-u)\ \longrightarrow\ \frac\sigma4\,(M_\nu+\Pi H_\nu\Pi)^{-1/2}g
+\]
+in law, where $g$ is a standard Gaussian vector in $\mathbb R^3$ independent of $H_\nu$.
+\end{cor}
+\begin{proof}
+We have $M_\nu\Pi=0$. Hence on $\mathcal K$ only the fluctuation of Theorem~\ref{universal} remains, on $\mathcal K^\perp$ the limit is $M_\nu$, and the mixed blocks are $O_P(N^{-1/6})$. The rest follows as in Corollary~\ref{noise}.
+\end{proof}
+
+Thus the error in the fitted rotation is of order $N^{-1}$ in the directions of $\mathcal K^\perp$ and of order $N^{-5/6}$ in the directions of $\mathcal K$. Which subspaces $\mathcal K$ can occur?
+
+\begin{prop}\label{kernel}
+For every bounded probability density $\nu$ of compact support in $\mathbb R^3$, the dimension of $\mathcal K$ is $0$, $1$ or $3$. Moreover
+\[
+ M_\nu=0\quad\Longleftrightarrow\quad F_\nu(x)=\lambda x+a
+ \quad\text{on the support of }\nu
+\]
+for some $\lambda,a$, and this happens precisely for uniform laws on balls.
+\end{prop}
+\begin{proof}
+Put $D=supp(\nu)$. By continuity, $u\in\mathcal K$ precisely when
+\[
+ (u\times(x-y))\cdot(F_\nu(x)-F_\nu(y))=0\qquad(x,y\in D).
+\]
+For $u\ne0$ the projection of $D$ onto $u^\perp$ contains a noncollinear triangle. The argument of Theorem~\ref{twins} shows that the projection of $F_\nu(x)$ is $\lambda$ times that of $x$ plus a constant. For $2$ independent choices of $u$ the factors $\lambda$ agree by considering their common perpendicular direction. The 2 projections then determine $F_\nu(x)=\lambda x+a$, and conversely this gives $M_\nu=0$.
+
+For a domain with a quadratic interior potential one can use the classical ellipsoid theorem of Dive \cite{Di}, see also Kang and Milton \cite{KM}. Here the quadratic part is isotropic, and a comparison with an enclosing ball will work even when $D$ has empty interior.
+
+Indeed $\nu\in L^2$, so all first weak derivatives of $F_\nu$ belong to $L^2$, by the Fourier multipliers $4\pi\xi_i\xi_j/|\xi|^2$. The derivatives of $F_\nu-\lambda x-a$ vanish almost everywhere on $D$. To see this, restrict to almost every line parallel to each coordinate axis. The restriction is locally absolutely continuous and its derivative vanishes almost everywhere on its zero set. Now apply Fubini's theorem. Taking the divergence gives
+\[
+ 4\pi\nu=3\lambda\,1_D\qquad\text{almost everywhere}.
+\]
+In particular $\lambda>0$. Center a closed ball at $q=-a/\lambda$ and choose $x_0\in D$ farthest from $q$. Give the ball of radius $|x_0-q|$ the constant density $3\lambda/(4\pi)$. By the shell theorem its field at $x_0$ is $\lambda(x_0-q)=F_\nu(x_0)$. Any missing volume inside the ball would give a strictly positive contribution in the direction $x_0-q$, since
+\[
+ (x_0-q)\cdot(x_0-y)>0\qquad\text{for }|y-q|<|x_0-q|.
+\]
+Thus $\nu$ is uniform on the ball. The converse follows again from the shell theorem.
+\end{proof}
+
+For example, for a uniform spheroid which is not a ball $\mathcal K$ is the axis of symmetry. For a uniform ellipsoid with semiaxes $a_1,a_2,a_3$ we have $F_\nu(x)=(A_1x_1,A_2x_2,A_3x_3)$ inside, with constants $A_i$, and
+\[
+ (M_\nu)_{11}=\frac{12}{175}\,a_2^2a_3^2\,(A_3-A_2)^2,
+\]
+with similar formulas in the other directions, the matrix being diagonal. So a triaxial ellipsoid has $\mathcal K=0$. The tail estimates of Section 5 extend to all densities, with one change, coming from the loss of rotational symmetry. For a unit vector $v$ put $\beta=3/4$ and $c_\nu(v)=\Gamma(1/4)E((v^tW_\nu(P,E)v)^\beta)$.
+
+\begin{thm}\label{generaltails}
+Let $h_+,h_-$ be the largest and smallest eigenvalues of $H_\nu$, let $W_1,W_2$ be independent copies of $W_\nu(P,E)$, and put
+\[
+ C_-=\frac12\int_0^1E\left(\lambda_{\min}(v^{-1/\beta}W_1+W_2)^{2\beta}\right)dv,\qquad
+ C_*=\frac1{\Gamma(1+\beta)}\,E\left(\frac{\|W_\nu(P,E)\|^\beta}{c_\nu(E)}\right).
+\]
+Then $E(h_-^{-p})<\infty$ for every $p>0$ and, as $t\to\infty$,
+\[
+ P(h_+>t)\sim E(\|W_1\|^\beta)\,t^{-\beta},\qquad
+ P(h_->t)\sim C_-t^{-2\beta},\qquad
+ P(h_+/h_->t)\sim C_*t^{-\beta},
+\]
+all the constants being finite and positive.
+\end{thm}
+\begin{proof}
+The proofs of Theorems \ref{tails} and \ref{condition} use only that $W_\nu$ is bounded, that it has kernel $\mathbb Re$, that $E$ is uniform, and the lower bound by $I-ee^t$. In the last step of Theorem~\ref{condition} the inserted mark has a direction $e$, and by Proposition~\ref{stable} we now have $E((e^tH_\nu e)^{-\beta})=1/(c_\nu(e)\Gamma(1+\beta))$. Averaging over the mark gives $C_*$.
+\end{proof}
+
+\section{One more observation}
+
+There is an objection to our discussion of errors. An astronomer measures distances at several times. Errors on successive derivatives obtained from these measurements are liable to be strongly correlated. Let us return to the 2 opposite rotations and suppose we know the initial configuration and the 2 candidate velocities. We want to decide between them by making just one more observation.
+
+We take $X_i$ independent uniform in $B$. Fix $|u|=1$, and denote the 2 solutions with initial velocities $\pm u\times X_i$ by $x^\pm$. Let $s^\pm(t)$ be the 2 columns of squared distances. From Section 1 we have
+\[
+           (s^-)'''(0)-(s^+)'''(0)=8Qu .
+\]
+We need an estimate uniform in $N$ to use this formula at a positive time. Indeed the shortest distance is of order $N^{-2/3}$ and the corresponding 2-body time scale is of order $N^{-1/2}$, by taking the square root of the cube of the distance divided by the combined mass.
+
+\begin{thm}\label{snap}
+Let $h=h_N>0$ with $h\sqrt N\to0$. With probability tending to one both solutions exist without collision up to $h$, and
+\[
+ \sup_{0<t\le h}\frac{\|s^-(t)-s^+(t)-\frac43t^3Qu\|_2}{t^5N^{11/6}}=O_P(1).
+\]
+In particular $\|s^-(h)-s^+(h)\|_2/(h^3N^{5/6})$ converges in law to $\frac43\sqrt{u^tHu}$.
+\end{thm}
+\begin{proof}
+Write $F$ for the Newtonian acceleration map on configurations, so $F(X)=-LX$. Use $\|\ \|_\infty$ for the maximum Euclidean length of a row and $\|\ \|_F$ for the Frobenius norm. For any prescribed small failure probability we can fix $C$ large so that, for all sufficiently large $N$, we have simultaneously
+\[
+ \min_{i<j}|X_i-X_j|\ge C^{-1}N^{-2/3},\quad
+ \|L\|_F\le CN,\quad \|F(X)\|_\infty\le CN^{1/3}
+\]
+except on a set of at most the prescribed probability. The first bound follows by a union bound, the second from Theorem~\ref{joint} in $l^2(\mathbb N)$. For the third, Section 4 gives $\|LX-X\|_F=O_P(N^{1/3})$. Indeed at fixed cutoff the close pairs give a tight number of rows of this order, and the rest satisfies the displayed second moment bound there.
+
+Work on this event, allowing constants to depend on $C$. Inside the ball $\|Y-X\|_\infty\le N^{-2/3}/(4C)$ we have
+\[
+ \|F(Y)-F(Y')\|_F\le C_1N\|Y-Y'\|_\infty
+\]
+for any 2 configurations in the ball. In fact along their joining segment each distance stays at least half the initial one. The derivative of $z/|z|^3$ has norm $2/|z|^3$, so the bound for row $i$ is a constant times $L_{ii}\|Y-Y'\|_\infty$. Sum the squares and use $\sum_i L_{ii}^2\le\|L\|_F^2$.
+
+We now use column vectors for the individual bodies, with $Ax=u\times x$. Rotate each solution back at its own initial angular velocity. The new positions $y^\pm_i(t)=\exp(\mp tA)x_i^\pm(t)$ have zero initial velocities, preserve the respective distances, and satisfy
+\[
+        \ddot y^\pm=G(y^\pm)\mp2A\dot y^\pm,\qquad
+           G(y)=F(y)-A^2y,\qquad a=G(X).
+\]
+Here $A$ acts separately on each vector. The same Lipschitz bound holds for $G$ with a changed constant. Up to the first exit put $M(t)=\max_\pm\sup_{s\le t}\|\dot y^\pm(s)\|_\infty$. Integration gives
+\[
+ M(t)\le C_2tN^{1/3}+(C_2Nt^2+2t)M(t).
+\]
+Thus $M(t)=O(tN^{1/3})$ and the displacements are $O(t^2N^{1/3})$. Since $Nh^2=o(1)$ there is no exit up to $h$. Bounded velocities and separation give continuation throughout this interval.
+
+Put $b=(y^-+y^+)/2$ and $d=(y^--y^+)/2$. Then
+\[
+ \ddot b=\tfrac12(G(y^-)+G(y^+))+2A\dot d,\qquad
+ \ddot d=\tfrac12(G(y^-)-G(y^+))+2A\dot b.
+\]
+Using the second equation as for $M$ gives $\|\dot d\|_\infty=O(t^2N^{1/3})$, since the integrated forcing from $\dot b$ has this order and the term $C_2Nt^2\sup_{s\le t}\|\dot d(s)\|_\infty$ can be absorbed. Hence $\|d\|_\infty=O(t^3N^{1/3})$. The first equation now gives
+\[
+ \|\ddot b-a\|_F=O(t^2N^{4/3}),\qquad
+ \|\dot b-ta\|_F=O(t^3N^{4/3}).
+\]
+Indeed the Lipschitz term costs $O(Nt^2N^{1/3})$ and $\|\dot d\|_F\le\sqrt N\|\dot d\|_\infty$. Inserting these estimates in the second equation gives
+\[
+ \|\ddot d-2tAa\|_F=O(t^3N^{4/3}),\qquad
+ \left\|d-\frac{t^3}3 Aa\right\|_F=O(t^5N^{4/3}),
+\]
+where the second estimate follows by integration since $d(0)=\dot d(0)=0$.
+
+Finally $s^-_{ij}-s^+_{ij}=4(b_i-b_j)\cdot(d_i-d_j)$. Replacing $b$ by $X$ costs $O(t^5N^{5/3})$ in the norm over pairs by the 2 maximum bounds. Replacing $d$ by $t^3Aa/3$ costs $O(t^5N^{11/6})$ since taking all pair differences has norm $\sqrt N$ from the Frobenius norm to the Euclidean norm over pairs. The term $-A^3X$ in $Aa$ drops out by skew symmetry. The remaining scalar product is
+\[
+             r_{ij}\cdot(-A(Z_i-Z_j))=u\cdot q_{ij}.
+\]
+This proves the estimate. The relative scale of its right hand side is $Nh^2=o(1)$, so Theorem~\ref{joint} gives the stated convergence.
+\end{proof}
+
+Let us return to our astronomer. As $h\to0$ the 2 predicted vectors of squared distances approach each other. How small should the observational errors be for the astronomer to tell the 2 spins apart? On the exceptional event that a motion fails to exist up to time $h$, we allow either decision.
+
+\begin{cor}\label{decision}
+Give the $2$ spins equal prior probabilities. Conditional on $X$, observe all squared distances at time $h$ with independent Gaussian errors of mean zero and standard deviation $\sigma_N>0$. Under the assumptions of Theorem~\ref{snap}, if
+\[
+             \frac{\sigma_N}{h^3 N^{5/6}}\longrightarrow\eta ,
+\]
+then the optimal error probability averaged over $X$ tends to
+\[
+           E\left(\Phi\left(-\frac{2\sqrt{u^tHu}}{3\eta}\right)\right)
+\]
+for $0<\eta<\infty$, where $\Phi$ is the standard normal distribution function. The limits are $0$ for $\eta=0$ and $1/2$ for $\eta=\infty$.
+\end{cor}
+\begin{proof}
+Given $X$, the 2 means are known. Project onto the line joining them and choose the nearer mean. The conditional error is $\Phi(-\|s^-(h)-s^+(h)\|_2/(2\sigma_N))$. Now use Theorem~\ref{snap}, positivity of $u^tHu$ and boundedness of the error.
+\end{proof}
+
+In this short interval $h^3N^{5/6}=o(N^{-2/3})$. Thus increasing the number of bodies at fixed noise per squared distance does not suffice in this experiment. One must distinguish a derivative supplied at time zero from a derivative inferred by waiting a short time.
+
+\section{The first close encounters}
+
+Theorem~\ref{snap} requires $h\sqrt N\to0$. What happens at $h=t/\sqrt N$, with $t>0$ fixed? An isolated pair initially at rest at distance $rN^{-2/3}$ collides at time $\pi r^{3/2}/(4\sqrt N)$. In the uniform ball the probability that at least one pair has such a radial collision time before $h$ tends to
+\[
+ P(\Gamma_1<8t^2/\pi^2)=1-\exp(-8t^2/\pi^2).
+\]
+Our 2 spins give the pair a small transverse velocity. The bodies can pass very close to each other, possibly several times, and the 2 motions have to be compared through these passages.
+
+Let $\xi=N^{2/3}(x_i-x_j)$ and $\tau=s\sqrt N$, where $s$ denotes physical time. An isolated pair obeys $\xi''=-2\xi/|\xi|^3$. For the radial orbit starting at rest at $\xi=re$ we have $\xi=\rho e$, where
+\[
+ \psi+\sin\psi=4\tau r^{-3/2},\qquad \rho=\frac r2(1+\cos\psi).
+\]
+We continue this orbit through collision by taking the limit from nonzero angular momentum. Thus the bodies come back along the same line, with the same direction $e$ for their relative position. Put
+\[
+ f(\tau,r)=2\tau\rho-r^{5/2}\sin\psi=r^{5/2}\varphi(\tau r^{-3/2}),
+ \qquad
+ \varphi(a)=a(1+\cos\psi)-\sin\psi,
+\]
+where $\psi+\sin\psi=4a$ in the last formula. We will see that $f$ measures the difference between the 2 spins inside one pair.
+
+We can make the comparison for all the densities of Section 7 at once. Let $Q_0$ have rows $b_\nu(X_i,X_k)$ and put
+\[
+ \Delta s(h)=s^-(h)-s^+(h),\qquad B(h)=\frac43 h^3 Q_0u .
+\]
+Thus $B(h)$ is the cubic prediction obtained by replacing $Z_i$ by $F_\nu(X_i)$. For the uniform unit ball $B(h)=0$.
+
+\begin{thm}\label{collide}
+Let the positions be independent with bounded density $\nu$ of compact support. Take initial velocities $\pm u\times X_i$ with $|u|=1$, and $h=t/\sqrt N$ with $t>0$ fixed. With probability tending to $1$ both solutions exist without collision up to $h$, and
+\[
+ N^{4/3}\|\Delta s(h)-B(h)\|_2^2
+ \ \longrightarrow\ S_{\nu,t}^2=
+ \left(\frac2{c_\nu}\right)^{4/3}
+ \sum_{j\ge1} f(t,r_j)^2\,u^tW_\nu(P_j,E_j)u
+\]
+in law, with $r_j=(2\Gamma_j/c_\nu)^{1/3}$, jointly with the limits in Theorem~\ref{universal} and using the same Poisson points.
+\end{thm}
+
+For the uniform unit ball we write $S_t=S_{\nu,t}$, taking the positive square root. The convergence holds jointly for finitely many times and axes. To prove this we fix $R\ge1$ and call a pair close if $r=N^{2/3}|X_i-X_j|\le R$. Write $e=(X_i-X_j)/|X_i-X_j|$. For $0<\varepsilon<1$ we discard the samples in which a close pair has $r<\varepsilon$ or $|u\times e|<\varepsilon$, at a probability cost $O(R^3\varepsilon^2)$. This follows by integrating the bounded density over a ball or a pair of spherical caps. The number of close pairs is bounded in probability for fixed $R$. Write $J$ for their endpoints and $F$ for the remaining bodies.
+
+\begin{lem}\label{good}
+With probability tending to $1$ no third body is within $N^{-5/12}$ of an endpoint of a close pair. Moreover, putting
+\[
+ T_i=\frac1N\sum_k{}'|X_i-X_k|^{-3},
+\]
+we have $\max_i T_i\le N/R^3+o(N)$ with probability tending to $1$, and $\sum_{i\in J}T_i=O_P(\log N)$ for fixed $R$. The prime omits $k=i$ and the partner of $i$ in a close pair.
+\end{lem}
+\begin{proof}
+The expected number of exceptions to the first assertion is $O(R^3N^{-1/4})$. In particular the close pairs are disjoint with probability tending to $1$. Put $\rho_0=N^{-4/7}$. The probability that a ball of radius $\rho_0$ centered at a body contains $2$ others is $O(N^3\rho_0^6)=O(N^{-3/7})$. By binomial tails and a union bound over centers and dyadic radii, all balls of radii $\rho\ge\rho_0$ centered at the bodies contain at most $C(N\rho^3+\log N)$ bodies with probability tending to $1$. The possible single term from within $\rho_0$ is at most $N/R^3$. The outer shells contribute
+\[
+ O(\log N+N^{-1}\rho_0^{-3}\log N)=o(N).
+\]
+For the last assertion condition on the positions of a candidate close pair. Truncating third-body distances below $N^{-5/12}$, the conditional mean of the sum of the 2 exterior bounds is $O(\log N)$ by integration of $|x|^{-3}$. Summing over the candidate pairs gives $O(R^3\log N)$ in expectation. Now use Markov's inequality and the first assertion to remove the truncation.
+\end{proof}
+
+We compare the motion of the individual bodies in $F$ and of the midpoints of the close pairs with a simple reference motion. Let $Ax=u\times x$ and put $y^\pm=\exp(\mp sA)x^\pm$ as in Section 8. For the acceleration $-x$ of the uniform ball the reference solutions
+\[
+ \exp(\mp sA)(\cos s\,X_i\pm\sin s\,AX_i)
+\]
+have identical mutual distances. For a general density it suffices to keep the terms up to degree $3$ in the rotating equations with the gravitational acceleration frozen at $-F_\nu(X_i)$. Put
+\[
+ a=-F_\nu(X)-A^2X,\qquad
+ z^\pm=X+\tfrac12s^2a\mp\tfrac13s^3 Aa .
+\]
+For differences of rows we write $X_{ik}=X_i-X_k$, and similarly for the other matrices. Since $A^3$ is skew and $a_{ik}\cdot Aa_{ik}=0$, we have the exact identity
+\[
+ |z^-_{ik}|^2-|z^+_{ik}|^2
+ =\tfrac43s^3 X_{ik}\cdot Aa_{ik}=\tfrac43s^3 b_\nu(X_i,X_k)\cdot u .
+\]
+This explains the choice of $B(h)$.
+
+For any configuration $y$ let $\pi y$ retain each body of $F$ and replace each close pair by its midpoint. Let $\iota$ restore each midpoint twice. Put
+\[
+ d^\pm=y^\pm-z^\pm,\qquad v^\pm=\pi d^\pm .
+\]
+Write $\Delta v=v^--v^+$, and similarly for the other quantities. Use the Frobenius norm on configurations and the maximum row length for $\|\cdot\|_\infty$.
+
+We work up to $h$, stopping earlier if either solution ceases to exist, a rescaled close separation reaches $2R$, or a pair outside the close list satisfies $|y^\pm_{ik}-X_{ik}|=|X_{ik}|/2$. All bounds below are uniform up to this stopping time.
+
+\begin{lem}\label{collective}
+Fix $t>0$ and $\theta>0$. For $R$ sufficiently large, outside a set of probability at most $\theta+O(R^3\varepsilon^2)+o(1)$ we have
+\[
+ \|v^\pm\|_F\le C_{t,\theta}N^{-2/3}/\sqrt R,\qquad
+ \|\Delta v\|_F\le C_{t,\theta}N^{-7/6}/\sqrt R
+\]
+up to the stopping time, with constants independent of $R$ and $\varepsilon$.
+\end{lem}
+\begin{proof}
+Write $\mathcal F_i(y)=N^{-1}\sum_k'(y_k-y_i)/|y_k-y_i|^3$ for the acceleration omitting the internal forces of the close pairs. These internal forces cancel at the midpoints. With $D'=B_NX-F_\nu(X)$ as in Theorem~\ref{universal} and
+\[
+ E^\pm=-F_\nu(X)-A^2z^\pm\mp2A\dot z^\pm-\ddot z^\pm ,
+\]
+the rotating equations give
+\[
+ \ddot v^\pm=-\pi D'-A^2v^\pm\mp2A\dot v^\pm
+       +\pi\big(\mathcal F(y^\pm)-\mathcal F(X)+E^\pm\big).
+\]
+The initial positions and velocities of $v^\pm$ vanish. The variance and bias bounds of Section 4 give $\|\pi D'\|_F\le C_\theta N^{1/3}/\sqrt R$ outside a set of probability at most $\theta/2+o(1)$. Direct substitution gives $\|E^\pm\|_\infty=O(s^2)$ and $\|\Delta E\|_\infty=O(s^3)$.
+
+On the segments joining $X,y^+,y^-$ the distances in the primed sums stay at least half their initial values. In block row or column $i$ of the derivative of $\mathcal F$ the block norms thus sum to at most $CT_i$. By Lemma~\ref{good} and the Schur test the resulting operator on configurations with the Frobenius norm has norm at most
+\[
+ \Lambda=C(N/R^3+o(N)).
+\]
+To use the integrated derivative, decompose its argument as
+\[
+ y^\pm-X=(z^\pm-X)+\iota v^\pm+(I-\iota\pi)d^\pm .
+\]
+The reference term changes row $i$ of the acceleration by at most $CL_{ii}s^2$. Since $\|L\|_F=O_P(N)$ by Theorem~\ref{universal}, its cost in Frobenius norm is $O_P(Nh^2)$. The second term costs at most $\sqrt2\Lambda\|v^\pm\|_F$. The last is supported on $J$, with rows of size $O_R(N^{-2/3})$ by the stopping rule and the formula for $z^\pm$. The column estimate therefore gives a cost $O_P(N^{-2/3}\log N)$ for fixed $R$.
+
+Along the segment from $y^+$ to $y^-$ the first 2 bounds become $O_P(Nh^3)$ and $\sqrt2\Lambda\|\Delta v\|_F$, while the third is unchanged. Put
+\[
+ V=\max_\pm\sup\|\dot v^\pm\|_F,\qquad D=\sup\|\Delta\dot v\|_F .
+\]
+Integrating once, using $\|v^\pm\|_F\le hV$ and $\|\Delta v\|_F\le hD$, gives
+\[
+ \begin{aligned}
+ V&\le Ch\big(C_\theta N^{1/3}/\sqrt R+O_P(1)\big)+C(h+\Lambda h^2)V,\\
+ D&\le Ch\big(V+O_P(N^{-1/2}+N^{-2/3}\log N)\big)+C(h+\Lambda h^2)D .
+ \end{aligned}
+\]
+Inside the parentheses $E^\pm,\Delta E$ contribute $O(\sqrt N h^2),O(\sqrt N h^3)$ respectively. Since $\Lambda h^2\le Ct^2(R^{-3}+o(1))$, we absorb the last terms for large $R$, then the lower order terms for large $N$ at fixed cutoffs. Multiplying by $h$ gives the result.
+\end{proof}
+
+For the motion inside one pair we require an error smaller than $N^{-1/2}$ in the rescaled coordinates, even through a passage near collision. We give the time change explicitly. For the general theory of regularization see Kustaanheimo and Stiefel \cite{KuS} and Stiefel and Scheifele \cite{SS}.
+
+\begin{lem}\label{pair}
+On the stopped interval, for fixed $R,\varepsilon$, each retained pair avoids collision and satisfies
+\[
+ \Delta y_{ij}(\tau/\sqrt N)
+   =N^{-7/6}\big(f(\tau,r)\,u\times e+o_P(1)\big)
+\]
+uniformly in $\tau$ up to the stopping time, with probability tending to $1$ on the configurations under consideration.
+\end{lem}
+\begin{proof}
+\emph{The external force.} Before rotating the axes, the relative position $\xi$ in the scaled time $\tau$ satisfies
+\[
+ \xi''=-2\xi/|\xi|^3+p,\qquad
+ \xi(0)=re,\qquad \xi'(0)=\pm N^{-1/2}r\,u\times e .
+\]
+Here $p$ is $N^{-1/3}$ times the difference of the 2 exterior accelerations. Every third body is initially at distance at least $N^{-5/12}$ from both endpoints. On our interval the whole segment joining the endpoints stays at distances comparable to these initial distances from the third bodies, since its length is at most $2RN^{-2/3}$. Thus by Lemma~\ref{good}
+\[
+ \sup |p|\le C R N^{-1}(T_i+T_j)=O_P(N^{-1}\log N).
+\]
+We give the remaining estimates on the event $\sup |p|\le\eta$, with $\eta=N^{-1}\log^2N$, whose probability tends to $1$ for fixed cutoffs.
+
+\emph{The clock.} Write $x=\xi$, $v=dx/d\tau$, $d=|x|$, and introduce the angular momentum, energy and Runge-Lenz vector
+\[
+ J_0=x\times v,\qquad H_0=|v|^2/2-2/d,\qquad B_0=v\times J_0-2x/d .
+\]
+All 3 depend on time. Use dots for derivatives in $\sigma$, with $d\tau/d\sigma=d$. Since $\dot x=dv$ and $\dot d=x\cdot v$, differentiation gives
+\[
+ \begin{aligned}
+ \ddot x&=2H_0x-B_0+d^2p, &\ddot d&=2H_0d+2+d\,x\cdot p,\\
+ \dot H_0&=\dot x\cdot p, &\dot B_0&=d\big(p\times J_0+v\times(x\times p)\big).
+ \end{aligned}
+\]
+On a fixed bounded interval of $\sigma$, as long as $d\le2R$ and $H_0$ stays within one unit of its initial value, $|\dot x|^2=2H_0d^2+4d$ is bounded. Hence $H_0$ and $B_0$ vary by $O(\eta)$ there, which also proves the assumed energy bound for large $N$. Comparing the first 2 equations with the unforced equations, with the same initial conditions, gives errors $O(\eta)$ in $x,d$ and hence in $\tau$ at equal $\sigma$.
+
+To check how long an interval we need, put $\delta=N^{-1/2}$ and
+\[
+ \omega^2=-2H_0(0)=4/r-\delta^2r^2|u\times e|^2 .
+\]
+For $p=0$ the 2 spins have the same radial motion and the same clock, given by
+\[
+ d_K=\frac2{\omega^2}+\left(r-\frac2{\omega^2}\right)\cos(\omega\sigma),\qquad
+ \tau_K=\frac{2\sigma}{\omega^2}
+       +\left(r-\frac2{\omega^2}\right)\frac{\sin(\omega\sigma)}{\omega}.
+\]
+On the fixed cutoffs $\omega$ stays bounded above and away from zero. Choose $\Sigma$ fixed so that $\tau_K(\Sigma)>t+1$ uniformly. Then $\sigma$ cannot reach $\Sigma$ before $\tau=t$. Nor can a collision interrupt the comparison. Indeed $dJ_0/d\tau=x\times p$, so $J_0$ changes by $O(\eta)$, whereas $|J_0(0)|\ge\varepsilon^3\delta$. Since $|J_0|^2\le2H_0d^2+4d$, this keeps $d$ away from zero for each sufficiently large $N$.
+
+\emph{Returning to the same time.} Write $K_\pm$ for the unforced orbits in $\tau$. They have a uniform H\"older bound of exponent $2/3$. In fact $|K_\pm'|\le2/\sqrt{|K_\pm|}$ by the negative energy. On an interval of length $b$ use this inequality directly if $|K_\pm|\ge b^{2/3}$ throughout. Otherwise $|(|K_\pm|^{3/2})'|\le3$ gives $|K_\pm|\le Cb^{2/3}$ throughout. The error in the clock is $O(\eta)$. We therefore have
+\[
+ \xi^\pm(\tau)=K_\pm(\tau)+O(\eta^{2/3})=K_\pm(\tau)+o(\delta)
+\]
+uniformly up to the stopping time, since $\eta^{2/3}=o(\delta)$.
+
+The 2 unforced motions have the same $B_0(0)$. Subtracting the oscillator equations in $\sigma$ and using the initial velocities yields
+\[
+ K_-(\tau_K)-K_+(\tau_K)
+     =-2\delta r^2\frac{\sin(\omega\sigma)}{\omega}\,u\times e .
+\]
+As $\delta\to0$, $\omega\sigma$ at time $\tau_K=\tau$ tends uniformly to the solution $\psi$ of $\psi+\sin\psi=4\tau r^{-3/2}$. Indeed the limiting clock is strictly increasing, even at the points where its derivative vanishes, and the parameter range is compact. In the same limit $K_\pm(\tau)\to\rho e$. We obtain
+\[
+ \xi^--\xi^+=-\delta r^{5/2}\sin\psi\,u\times e+o(\delta).
+\]
+In $y^\pm_{ij}=N^{-2/3}\exp(\mp\delta\tau A)\xi^\pm$ the rotations add $2\delta\tau\rho\,u\times e$ inside the difference before multiplication by $N^{-2/3}$. This gives the formula for $f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{collide}]
+\emph{Continuation.} First choose the probability allowance $\theta$ in Lemma~\ref{collective}, then $R$ large, then $\varepsilon$ small. The bounds hold with the indicated probabilities for all sufficiently large $N$. On the stopped interval, the rescaled length of each close pair is at most $R+o_P(1)$ by Lemma~\ref{pair}. For 2 bodies in $F$ the change in their relative position in rotating coordinates is at most
+\[
+ C h^2+2C_{t,\theta}N^{-2/3}/\sqrt R<\tfrac12 R N^{-2/3}
+\]
+for large $R,N$. For a pair joining an endpoint in $J$ to a third body, the change is $O_R(N^{-2/3})$ against a gap of at least $N^{-5/12}$. Thus neither stopping bound is reached. The angular momentum estimate excludes a collision inside a close pair. For each fixed $N$ separation on the interval bounds the accelerations, so both solutions continue up to $h$. The exceptional probability can be made arbitrarily small.
+
+\emph{The distances.} For fixed cutoffs on these events we have
+\[
+ \|d^\pm\|_F=O_P(N^{-2/3}),\qquad \|\Delta d\|_F=O_P(N^{-7/6}).
+\]
+Indeed the midpoint part is controlled by Lemma~\ref{collective}. For the remaining part use Lemma~\ref{pair}, the tight number of close pairs and $\|\Delta z\|_\infty=O(h^3)$. Expanding the squared distances at time $h$ gives
+\[
+ (\Delta s(h)-B(h))_{ik}=2X_{ik}\cdot\Delta d_{ik}+e_{ik},
+ \qquad \|e\|_2=O_P(N^{-4/3}).
+\]
+To see this, taking all differences of rows has norm $\sqrt N$. Thus the norm of the error is bounded by
+\[
+ C\sqrt N\left((h^2+\max_\pm\|d^\pm\|_\infty)\|\Delta d\|_F+
+                         h^3\max_\pm\|d^\pm\|_F\right).
+\]
+In the linear term remove $\iota\Delta v$ from $\Delta d$. By the reverse triangle inequality this changes $N^{2/3}\|\Delta s(h)-B(h)\|_2$ by at most
+\[
+ C N^{2/3}\sqrt N\|\Delta v\|_F\le C_{t,\theta}/\sqrt R
+\]
+by Lemma~\ref{collective}. We can thus make this error arbitrarily small by increasing $R$.
+
+\emph{The surviving rows.} The part of $\Delta d$ left on a close pair $(i,j)$ consists of opposite rows. Each has half the size of the difference in Lemma~\ref{pair}, up to $o_P(N^{-7/6})$. The row joining $i$ to $k\in F$ therefore contributes
+\[
+ N^{-7/6}f(t,r)\, X_{ik}\cdot(u\times e)+o_P(N^{-7/6})
+\]
+to the linear term, uniformly in $k$. The sign changes for $j$. There are only a tight number of edges between different close pairs, with entries $O_P(N^{-7/6})$. Inside a close pair each squared distance is $O_R(N^{-4/3})$, so the square of its change is $O_R(N^{-8/3})$. These 2 types of edges are negligible.
+
+After squaring and multiplying by $N^{4/3}$ the coefficient of $f(t,r)^2$ from the rows to $F$ is, up to $o_P(1)$,
+\[
+ \begin{aligned}
+ \frac2N\sum_{k\in F}(X_{ik}\cdot(u\times e))^2
+ &=2\int ((P-y)\cdot(u\times e))^2\,d\nu(y)+o_P(1)\\
+ &=\left(\frac2{c_\nu}\right)^{4/3}u^tW_\nu(P,e)u+o_P(1),
+ \end{aligned}
+\]
+where $P=X_i$. This uses just the first 2 empirical moments, uniformly in the bounded marks. Removing the endpoints in $J$ leaves these moments unchanged in the limit.
+
+Apply the point process convergence in Theorem~\ref{universal}, first on the fixed cutoffs. The function $f$ is continuous, including at a radial collision. For each $R$ let $\varepsilon$ tend to zero after $N\to\infty$. Since $\varphi(a)\sim-4a^3/3$ at zero and $|\varphi(a)|\le 2a+1$, we have $f(t,r)^2\le Ct^6r^{-4}$. The limiting sum therefore converges almost surely. We can now let $R$ tend to infinity in the estimate for the norm and then square. Since $\theta$ was arbitrary this proves the convergence. The same cutoffs work for any finite list of times and axes, and the Poisson points are those giving both limits in Theorem~\ref{universal}.
+\end{proof}
+
+As a check, $f(t,r)\sim-4t^3/(3r^2)$ as $t\to0$. By dominated convergence and $r_j^3=2\Gamma_j/c_\nu$,
+\[
+ \frac9{16t^6} S_{\nu,t}^2\ \longrightarrow\ u^tH_\nu u
+ \qquad\text{almost surely}.
+\]
+The 2 powers of $c_\nu$ cancel. For the uniform unit ball this recovers the small-time law of Theorem~\ref{snap}.
+
+As an example, take the uniform density on a ball of radius $a$. Then $c_\nu=a^{-3}$, the lengths $r_j$ are multiplied by $a$ and the coefficient $(2/c_\nu)^{4/3}W_\nu$ is multiplied by $a^2$ compared to the unit ball. Since $f(t,ar)=a^{5/2}f(t/a^{3/2},r)$, the limit has the law of $a^7 S_{t/a^{3/2}}^2$. The extra factor $a^3$ beyond the fourth power of length comes from keeping the physical angular velocity fixed.
+
+We return to the uniform unit ball for the rest of this section. Its limit is
+\[
+ S_t^2=2^{4/3}\sum_{j\ge1} f(t,(2\Gamma_j)^{1/3})^2\,u^tW(P_j,E_j)u .
+\]
+We can now answer the statistical question of Section 8 on this time scale.
+
+\begin{cor}\label{laterdecision}
+In the observation model of Corollary~\ref{decision} take $h=t/\sqrt N$ with $t>0$ fixed. If $N^{2/3}\sigma_N\to\eta\in(0,\infty)$, the optimal error probability tends to
+\[
+ E\left(\Phi\left(-\frac{S_t}{2\eta}\right)\right),
+\]
+where $S_t$ is the square root of the series above.
+\end{cor}
+\begin{proof}
+Since $B(h)=0$, Theorem~\ref{collide} gives $\|\Delta s(h)\|_2/\sigma_N\to S_t/\eta$ in law. Apply the conditional error formula of Corollary~\ref{decision}.
+\end{proof}
+
+The limit $S_t$ behaves quite differently from the response at time $0$. Let us write $S_t^2=\frac{16}9t^6\,u^tH(t)u$, where
+\[
+ H(t)=\sum_{j\ge1}h_t(\Gamma_j)\,W(P_j,E_j),\qquad h_t(\gamma)=\frac{9\cdot2^{4/3}}{16\,t^6}\,f\big(t,(2\gamma)^{1/3}\big)^2 .
+\]
+A pair with $r$ much smaller than $t^{2/3}$ has $f$ close to $0$. It is bound so tightly that the spin of the whole system hardly matters to it. This removes the heavy tails.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.2cm,y=4.2cm,font=\small]
+\foreach \y/\lab in {-0.69897/0.2,-0.30103/0.5,0/1,0.30103/2,0.69897/5}{
+ \draw[black!14] (-1.5,\y) -- (1.25,\y);
+ \node[left] at (-1.5,\y) {$\lab$};}
+\foreach \x/\lab in {-1.5/0.03,-1/0.1,-0.5/0.3,0/1,0.5/3,1/10}{
+ \draw[black!40] (\x,-0.76) -- (\x,-0.735);
+ \node[below] at (\x,-0.76) {$\lab$};}
+\draw[black!40] (-1.5,-0.76) -- (1.25,-0.76);
+\node at (-0.125,-0.98) {Time $t$, logarithmic scale};
+\node[rotate=90] at (-1.83,0) {Quantiles of $u^tH(t)u$};
+\draw[black!55,dashed] (-0.82,0.700) -- (1.25,-0.680);
+\draw[magenta,thick] plot[mark=*,mark size=1.2pt] coordinates {(-1.500,0.723)(-1.375,0.723)(-1.250,0.724)(-1.125,0.724)(-1.000,0.725)(-0.875,0.725)(-0.750,0.727)(-0.625,0.713)(-0.500,0.708)(-0.375,0.741)(-0.250,0.722)(-0.125,0.612)(0.000,0.470)(0.125,0.330)(0.250,0.199)(0.375,0.075)(0.500,-0.042)(0.625,-0.159)(0.750,-0.270)(0.875,-0.371)(1.000,-0.469)(1.125,-0.563)(1.250,-0.654)};
+\draw[blue,thick] plot[mark=square*,mark size=1.2pt] coordinates {(-1.500,-0.014)(-1.375,-0.014)(-1.250,-0.014)(-1.125,-0.014)(-1.000,-0.014)(-0.875,-0.014)(-0.750,-0.014)(-0.625,-0.013)(-0.500,-0.012)(-0.375,-0.011)(-0.250,-0.010)(-0.125,-0.023)(0.000,-0.014)(0.125,-0.015)(0.250,-0.059)(0.375,-0.117)(0.500,-0.191)(0.625,-0.268)(0.750,-0.352)(0.875,-0.432)(1.000,-0.515)(1.125,-0.597)(1.250,-0.680)};
+\draw[brown,thick] plot[mark=triangle*,mark size=1.6pt] coordinates {(-1.500,-0.304)(-1.375,-0.304)(-1.250,-0.304)(-1.125,-0.304)(-1.000,-0.303)(-0.875,-0.303)(-0.750,-0.303)(-0.625,-0.303)(-0.500,-0.303)(-0.375,-0.303)(-0.250,-0.302)(-0.125,-0.304)(0.000,-0.305)(0.125,-0.305)(0.250,-0.310)(0.375,-0.318)(0.500,-0.346)(0.625,-0.386)(0.750,-0.437)(0.875,-0.497)(1.000,-0.561)(1.125,-0.632)(1.250,-0.706)};
+\node[anchor=west,magenta] at (-1.45,0.79) {$90\%$};
+\node[anchor=west,blue] at (-1.45,0.07) {Median};
+\node[anchor=west,brown] at (-1.45,-0.38) {$10\%$};
+\draw[black!60,dashed] (0.25,0.53) -- (0.46,0.53);
+\node[anchor=west,black!75] at (0.47,0.53) {Mean $\frac3{10}\kappa t^{-2/3}$};
+\end{tikzpicture}
+\caption{The law of $u^tH(t)u$, from $4000$ samples of the Poisson series at each time. The dashed line is the exact mean. As $t\to0$ the quantiles approach those of $u^tHu$. For large $t$ they approach the mean.}
+\label{quantiles}
+\end{figure}
+
+We use the convention that a $3\times3$ Gaussian orthogonal ensemble matrix $G$ is symmetric, with independent centered Gaussian entries on and above the diagonal, of variance $2$ on the diagonal and $1$ above it. Let $g$ be a standard real Gaussian variable independent of $G$. Put
+\[
+ \kappa=\int_0^\infty\frac{\varphi(a)^2}{a^{19/3}}\,da,\qquad
+ \kappa_4=\int_0^\infty\frac{\varphi(a)^4}{a^{29/3}}\,da .
+\]
+The bounds on $\varphi$ at zero and infinity give convergence of both integrals.
+
+\begin{thm}\label{later}
+The matrices $H(t)$ have the following properties.
+\begin{enumerate}
+\item There is a constant $C$ such that $H(t)\le CH$ for all $t>0$, and $H(t)\to H$ almost surely as $t\to0$.
+\item For every $t>0$ the matrix has mean $E(H(t))=\frac3{10}\kappa t^{-2/3}I$ and $E(\exp(\theta\|H(t)\|))<\infty$ for all $\theta>0$.
+\item As $t\to\infty$ we have $t^{2/3}H(t)\to\frac3{10}\kappa I$ in probability, and
+\[
+ t\left(t^{2/3}H(t)-\tfrac3{10}\kappa I\right)
+ \ \longrightarrow\
+ \frac98\sqrt{\frac{\kappa_4}{2625}}\left(\sqrt{61}\,G+\sqrt{166}\,gI\right)
+\]
+in law, with $G$ and $g$ as above.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+From $|\varphi(a)|\le Ca^3$ we get $h_t(\gamma)\le C\gamma^{-4/3}$, and from $\varphi(a)\sim-4a^3/3$ we get $h_t(\gamma)\to\gamma^{-4/3}$ as $t\to0$. This gives (1) by dominated convergence. The bound $|\varphi(a)|\le2a+1$ shows that $h_t$ is bounded near $\gamma=0$ for fixed $t>0$. Since $h_t$ is bounded and integrable and $W$ is bounded, the Poisson exponential formula gives all exponential moments of $Tr(H(t))$. For the mean, $E(W)=2^{-1/3}\frac4{15}I$, and the substitutions $\gamma=r^3/2$, $a=tr^{-3/2}$ give
+\[
+ \int_0^\infty h_t(\gamma)\,d\gamma
+   =\frac{9\cdot2^{4/3}}{16}\,\kappa\,t^{-2/3}.
+\]
+Multiplying by $E(W)$ gives the asserted mean.
+
+For (3) put $r=t^{2/3}b$ and $D=2^{1/3}W$. For each fixed $t$ the points $b$ have intensity $\frac32t^2b^2\,db$, and
+\[
+ t^{2/3}H(t)=\frac9{8t^2}\sum b^5\varphi(b^{-3/2})^2D .
+\]
+To compare the laws at different times take a Poisson measure of intensity
+\[
+ d\alpha\,\tfrac32 b^2\,db\,d\,law(D)
+\]
+on $\alpha,b>0$ with matrix marks $D$. Let $Y_s$ be the sum of $b^5\varphi(b^{-3/2})^2D$ over $\alpha\le s$. This integrand is bounded and integrable. Thus $Y_s$ is a L\'evy process with finite second moments, and for each fixed $t$ the sum above has the law of $Y_{t^2}$. The original coupling by the same $\Gamma_j$ for all $t$ gives continuous paths on $t>0$, by uniform summability on compact intervals. Equality in law at each time suffices here. The law of large numbers and the central limit theorem for $Y_s$ \cite{Be} give the 2 convergences in (3), with a centered Gaussian limit for the second.
+
+To identify this Gaussian matrix, the Poisson covariance formula gives
+\[
+ Cov((Y_1)_{ij},(Y_1)_{kl})
+ = E(D_{ij}D_{kl})\int_0^\infty \tfrac32 b^{12}\varphi(b^{-3/2})^4\,db
+ =\kappa_4 E(D_{ij}D_{kl}).
+\]
+By orthogonal invariance and symmetry,
+\[
+ E(D_{ij}D_{kl})=p\,\delta_{ij}\delta_{kl}
+                 +q\,(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+\]
+For a uniform point $P$ of the ball we have $E(P_1^2)=1/5$, $E(P_1^4)=3/35$ and $E(P_1^2P_2^2)=1/35$. Conditionally on the direction $e$, $D_{11}$ has the law of $(1-e_1^2)(P_1^2+1/5)$, while $Tr(D)$ has the law of $P_1^2+P_2^2+2/5$. Therefore
+\[
+ p+2q=E(D_{11}^2)=\frac{96}{875},\qquad
+ 9p+6q=E\big((Tr(D))^2\big)=\frac{124}{175}.
+\]
+It follows that $p=166/2625$ and $q=61/2625$. The covariance of $G$ gives the tensor multiplying $q$, and the covariance of $gI$ gives the one multiplying $p$. With the factor $9/8$ this proves the formula.
+\end{proof}
+
+Thus the limiting condition number tends to $1$ in probability as $t\to\infty$. All axes become equally visible. Returning to the distance between the 2 observations, we obtain
+\[
+ \frac{S_t}{t^{8/3}}\ \longrightarrow\ \sqrt{\frac{8\kappa}{15}}
+\]
+in probability. In both assertions we first let $N\to\infty$ at fixed $t$, and only then let $t\to\infty$.
+
+\section{Subtracting the mean field}
+
+Theorem~\ref{collide} compares the observations with a separate prediction for each of the $N(N-1)/2$ distances. Suppose we keep only one number, the sum of the squares of the observed differences. Can we recover the same limit?
+
+The question arises when $u^tM_\nu u>0$. For instance, for a uniform spheroid it arises when we spin about an equatorial axis. For a spin about the symmetry axis there is nothing to subtract. Indeed $u^tM_\nu u=0$ implies $Q_0u=0$ almost surely. When $u^tM_\nu u>0$ the squared norm of $B(h)$ is of order $N^{-1}$ and that of the residual is of order $N^{-4/3}$. Cauchy-Schwarz alone would give a mixed term of order $N^{-7/6}$, larger than the term we want to see.
+
+\begin{thm}\label{subtract}
+Under the assumptions of Theorem~\ref{collide}, the $2$ statistics
+\[
+ N^{4/3}\|\Delta s(h)-B(h)\|_2^2,\qquad
+ N^{4/3}\left(\|\Delta s(h)\|_2^2-\frac{16t^6}{9N}\,u^tM_\nu u\right)
+\]
+differ by $o_P(1)$. Both converge in law to $S_{\nu,t}^2$, jointly with the limits of Theorem~\ref{universal} and with the same Poisson points and marks.
+\end{thm}
+\begin{proof}
+\emph{The choice of norm.} The large errors in the cubic approximation are concentrated on the close pairs and the distances to their endpoints. We will sum absolute values of the errors. For vectors of rows, $\|\cdot\|_1$ will denote the sum of their Euclidean lengths. We claim that
+\[
+ \left\|\Delta s(h)-\tfrac43h^3 Qu\right\|_1=O_P(N^{-1/6}\log N).
+\]
+Here we use the actual $Q$ of the initial configuration. This estimate allows an error of the same order as the signal on any fixed number of close pairs.
+
+Work with the cutoffs of Section 9. For any prescribed failure probability we can fix $\theta$, then $R$ large and $\varepsilon$ small, independently of $N$. The estimates below only need tightness, and their constants may depend on these choices. From the reference motion and the bounds on $d^\pm$ and $\Delta d$ in the proof of Theorem~\ref{collide}, uniformly on $[0,h]$,
+\[
+ \|y^\pm-X\|_\infty=O_P(N^{-2/3}),\qquad
+ \|\Delta y\|_\infty=O_P(N^{-7/6}).
+\]
+We also have $Tr(L)=O_P(N\log N)$. Indeed distances below $N^{-1}$ have probability $O(N^{-1})$ of occurring, and integrating $|x|^{-3}$ above this cutoff gives the required bound in expectation for the truncated trace.
+
+\emph{Forces at the midpoints.} Set
+\[
+ w^\pm=\pi(y^\pm-X),\qquad a_*=-Z-A^2X.
+\]
+The internal forces cancel at each midpoint, so that $\pi\mathcal F(X)=-\pi Z$. The exact equations are
+\[
+ \ddot w^\pm=\pi a_*+R^\pm\mp2A\dot w^\pm,\qquad
+ R^\pm=\pi\big(\mathcal F(y^\pm)-\mathcal F(X)\big)-A^2w^\pm .
+\]
+Here $R^\pm$ measures the change in the gravitational and centrifugal terms since time $0$.
+
+Summing the row estimates of Lemma~\ref{collective} gives
+\[
+ \begin{aligned}
+ \|R^\pm\|_1&\le C(Tr(L)+N)\|y^\pm-X\|_\infty=O_P(N^{1/3}\log N),\\
+ \|\Delta R\|_1&\le C(Tr(L)+N)\|\Delta y\|_\infty=O_P(N^{-1/6}\log N).
+ \end{aligned}
+\]
+Thus we gain a factor $N^{-1/2}$ when we take the difference of the remainders.
+
+Write $K_\pm(b)=\int_0^b\exp(\mp2rA)\,dr$. The initial conditions are zero, so
+\[
+ w^\pm(h)=\int_0^h K_\pm(h-s)\big(\pi a_*+R^\pm(s)\big)\,ds .
+\]
+Now $K_-(b)-K_+(b)=2b^2 A+O(b^4)$ and $\|K_\pm(b)\|\le b$. Subtracting and integrating gives
+\[
+ \begin{aligned}
+ \|\Delta w(h)-\tfrac23 h^3 A\pi a_*\|_1
+ &\le C\big(h^5\|a_*\|_1+h^2\sup\|\Delta R\|_1+h^3\sup\|R^+\|_1\big)\\
+ &=O_P(N^{-7/6}\log N),
+ \end{aligned}
+\]
+where $\|a_*\|_1=O_P(N)$ by integrability of the force kernel.
+
+\emph{Back to all the distances.} When we duplicate the midpoints, the discrepancy on $J$ is $O_P(N^{-7/6})$ in the sum of row lengths. Indeed $J$ has bounded size in probability, $\|\Delta y\|_\infty=O_P(N^{-7/6})$ and $\|a_*\|_\infty=O_P(N^{1/3})$ by the bound on $Z-F(X)$ obtained in the proof of Theorem~\ref{universal}. Thus
+\[
+ \|\Delta y(h)-\tfrac23 h^3 Aa_*\|_1=O_P(N^{-7/6}\log N),\qquad
+ \|\Delta y(h)\|_1=O_P(N^{-1/2}).
+\]
+In each squared distance the linear term is $2X_{ik}\cdot\Delta y_{ik}$. Inserting $\tfrac23 h^3 Aa_*$ gives $\tfrac43h^3 q_{ik}\cdot u$ since $A^3$ is skew. Each row occurs in $N-1$ differences, and the quadratic remainder is bounded by $C\max_\pm\|y^\pm-X\|_\infty|\Delta y_{ik}|$. Consequently
+\[
+ \left\|\Delta s(h)-\tfrac43 h^3 Qu\right\|_1
+ =O_P(N^{-1/6}\log N)+O_P(N\cdot N^{-2/3}\cdot N^{-1/2}),
+\]
+where the second term is $O_P(N^{-1/6})$. This proves the claimed bound.
+
+\emph{The cancellation.} Each entry of $B(h)$ is $O(h^3)$, so our estimate gives
+\[
+ N^{4/3}\left|\left\langle B(h),\Delta s(h)-\tfrac43h^3Qu\right\rangle\right|
+ =O_P(N^{-1/3}\log N).
+\]
+The remaining terms involve only the initial configuration. In the proof of Theorem~\ref{universal} we obtained
+\[
+ Q_0^t(Q-Q_0)=O_P(N^{3/2}),\qquad
+ Q_0^tQ_0-N^2M_\nu=O_P(N^{3/2}).
+\]
+The first bound controls the scalar product of $B(h)$ with $\tfrac43 h^3(Q-Q_0)u$, and the second controls $\|B(h)\|_2^2-\tfrac{16t^6}{9N}u^tM_\nu u$. After multiplication by $N^{4/3}$ both errors are $O_P(N^{4/3}h^6N^{3/2})=O_P(N^{-1/6})$. Expanding the square proves the assertion by Theorem~\ref{collide}.
+\end{proof}
+
+\section{Numerical experiments}
+
+We used independent samples in the unit ball with the following 2 tests of Theorem~\ref{joint}. First, the largest eigenvalue divided by $N$ lies between
+\[
+ A_N=\frac2{N^2}\max_{i<j}|X_i-X_j|^{-3},\qquad
+ B_N=\frac2{N^2}\max_i\sum_{j\ne i}|X_i-X_j|^{-3}.
+\]
+The lower bound follows by retaining just one pair and the upper bound follows by summing absolute values along each row. Thus on a given batch of samples we obtain lower and upper bounds on the observed frequency of $\lambda_1(L)\le N$ without diagonalizing $L$. Both empirical frequencies tend in probability to $e^{-1}$ as $N$ and the batch sizes grow. Indeed retaining the disjoint short edges gives equality of the 2 bounds for the truncated matrix. The difference in the upper bound on adding back the remaining edges is bounded by twice the norm of the omitted matrix divided by $N$.
+
+Second, we compute $Z$ by summing the field over every pair, and then form all the rows of $Q$ and accumulate their outer products. In particular we keep all the long edges too. With $e_3$ the vertical unit vector, the bounded variable
+\[
+                         D_N=\exp(-e_3^t H_N e_3)
+\]
+has limiting mean $e^{-c}$ by Proposition~\ref{stable}. Its empirical standard error is computed from the sample variance. Here are the results.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & Samples & $B_N\le1$ & $A_N\le1$ & Mean of $D_N$\\
+\midrule
+$64$ & $4000$ & $0.292$ & $0.381$ & $0.424\pm0.004$\\
+$256$ & $3000$ & $0.338$ & $0.369$ & $0.373\pm0.004$\\
+$1024$ & $1200$ & $0.372$ & $0.378$ & $0.363\pm0.007$\\
+$4096$ & $240$ & $0.388$ & $0.388$ & $0.340\pm0.014$\\
+\midrule
+Limit & & $0.368$ & $0.368$ & $0.341$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These frequency bounds have sampling error. The common value at $N=4096$ has an estimated standard error of $0.031$. There is a visible bias in the last column at the smaller sizes. The theorem gives no rate of convergence.
+
+We use the $N=1024$ batch for the figure. In each displayed interval $[2^k,2^{k+1})$ for $A_N$ we plot the median of the logarithm of each eigenvalue of $H_N$. Of the $1200$ samples, $1170$ lie in these bins.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.58cm,font=\small]
+\foreach \y in {-2,0,2,4,6,8}{
+ \draw[black!14] (-2.4,\y) -- (6.4,\y);
+ \node[left] at (-2.4,\y) {$\y$};}
+\node[rotate=90] at (-3.22,3) {Median of $\log_2\lambda(H_N)$};
+\foreach \k/\ct in {-2/166,-1/265,0/291,1/206,2/121,3/63,4/34,5/19,6/5}{
+ \node at (\k,-2.62) {$\k$};
+ \node[font=\scriptsize,text=black!70] at (\k,-3.45) {\ct};}
+\node[left] at (-2.4,-3.45) {\scriptsize Count};
+\node at (2,-4.38) {Bin $k$ for the closest pair};
+\draw[magenta,thick] plot[mark=*,mark size=1.8pt] coordinates {(-2,-.7826)(-1,-.2116)(0,.5311)(1,1.5220)(2,2.3616)(3,3.6957)(4,4.6358)(5,6.0238)(6,7.3854)};
+\draw[blue,thick] plot[mark=square*,mark size=1.8pt] coordinates {(-2,-1.1100)(-1,-.7166)(0,-.2054)(1,.4317)(2,1.3778)(3,2.1958)(4,3.2531)(5,4.4228)(6,5.9512)};
+\draw[brown,thick] plot[mark=triangle*,mark size=2.3pt] coordinates {(-2,-1.4436)(-1,-1.1828)(0,-.8705)(1,-.5386)(2,-.2302)(3,-.3442)(4,-.1696)(5,-.3732)(6,-.2769)};
+\node[anchor=west,magenta] at (6.12,7.38) {Largest};
+\node[anchor=west,blue] at (6.12,5.95) {Middle};
+\node[anchor=west,brown] at (6.12,-.28) {Smallest};
+\end{tikzpicture}
+\caption{One very close pair makes 2 directions stand out. The response in the remaining direction depends on the other bodies. Counts below the axis give the sizes of the displayed bins.}
+\end{figure}
+
+The last 2 bins contain few observations. We use this plot only to illustrate the rank $2$ contribution of a single close pair.
+
+These computations are done by \texttt{experiment.py}, with the field and the Gram matrix in \texttt{pairs.c}. The code also evaluates the third derivatives from the accelerations and jerks and solves for an added spin. As a separate check we integrated both motions of Section 8 for one sample each at $N=12,36,72$. At $h\sqrt N=0.1,0.05,0.025$ we compared the actual separation vector with its cubic term. Halving $h$ reduced the relative error by factors between $3.94$ and $4.01$ in these 6 comparisons (\texttt{snapshots.py}).
+
+For Theorem~\ref{universal} we took the uniform spheroid with semiaxes $1,1,1/2$, computing all the pairs (\texttt{density\_test.c}). Here $\mathcal K$ is the third axis, $(M_\nu)_{11}=0.0522$, and $Q(D)$ is the fluctuation part of $Q$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & Samples & Mean of $e^{-N^{-5/3}|Qe_3|^2}$ & Mean of $e^{-N^{-5/3}|Q(D)e_1|^2}$ & Median of $N^{-2}|Qe_1|^2$\\
+\midrule
+$256$ & $20000$ & $0.149$ & $0.271$ & $0.259$\\
+$1024$ & $4000$ & $0.131$ & $0.256$ & $0.186$\\
+$4096$ & $800$ & $0.118$ & $0.225$ & $0.154$\\
+$16384$ & $100$ & $0.132$ & $0.243$ & $0.106$\\
+\midrule
+Limit & & $0.116$ & $0.226$ & $0.052$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The limits of the 2 empirical means follow from the scalar Laplace transform in Proposition~\ref{stable}, with the marks of Section 7. The standard errors of these means are at most $0.05$ in the last row, and much smaller above it. The last column approaches its limit slowly, as expected from a correction of order $N^{-1/3}$.
+
+For Theorem~\ref{collide} we integrated the 2 motions in the unit ball with $u=e_3$ up to $t/\sqrt N$, using REBOUND and the IAS15 integrator of Rein and Spiegel \cite{RS}. Here are the quantiles of
+\[
+ \frac9{16t^6}\,N^{4/3}\|s^-(t/\sqrt N)-s^+(t/\sqrt N)\|_2^2 .
+\]
+The limit is $u^tH(t)u$. We report the number of clouds used and the number excluded before integration.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$t$ & $N$ & Used & Excluded & $10\%$ & Median & $90\%$\\
+\midrule
+$1$ & $125$ & $795$ & $5$ & $0.333$ & $0.792$ & $2.911$\\
+$1$ & $250$ & $232$ & $7$ & $0.399$ & $0.816$ & $2.610$\\
+$1$ & $500$ & $69$ & $4$ & $0.430$ & $0.836$ & $3.752$\\
+$1$ & Limit & & & $0.489$ & $0.954$ & $3.015$\\
+\midrule
+$2$ & $125$ & $272$ & $0$ & $0.300$ & $0.671$ & $1.350$\\
+$2$ & $250$ & $75$ & $3$ & $0.406$ & $0.703$ & $1.299$\\
+$2$ & $500$ & $23$ & $2$ & $0.420$ & $0.654$ & $1.426$\\
+$2$ & Limit & & & $0.481$ & $0.827$ & $1.409$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nearly head-on encounters are difficult to resolve in double precision. For pairs of rescaled length $r<1.2(4t/\pi)^{2/3}$ and direction $e$ we estimated the pericenter distance from the initial data by the isolated-pair formula
+\[
+ \frac{r^4|u\times e|^2}{4N^{5/3}} .
+\]
+We omitted a cloud if any such estimate was below $10^{-7}$. The largest excluded fraction was $2/25$. These finite sample quantiles are therefore conditional on passing the test. The numbers of clouds were set by the computing time. The program \texttt{median\_test.py} and the file \texttt{trajectories.csv} give the seeds, exclusions and individual values.
+
+For the 2 limiting rows we took $200000$ samples of the Poisson series with $3000$ terms each in \texttt{limit\_table.c}. For Figure~\ref{quantiles} we took $4000$ samples with $40000$ terms each in \texttt{limit\_law.c}. In both cases we used the cubic approximation to $\varphi(a)$ for $a<0.02$ and added the leading conditional mean of the tail after term $j$, namely $3\Gamma_j^{-1/3}\cdot 4/(15\cdot 2^{1/3})$.
+
+For Theorem~\ref{subtract} we took the uniform spheroid with semiaxes $1,1,1/2$ again, now with $u=e_1$, so that there is something to subtract. At $t=1$ we integrated both motions and computed
+\[
+ \frac9{16}\,N^{4/3}\left(\|\Delta s(h)\|_2^2-\frac{16}{9N}\,(M_\nu)_{11}\right),
+\]
+whose limit is $9S_{\nu,1}^2/16$. For each cloud we also computed
+\[
+ \frac9{16}\,N^{4/3}\|\Delta s(h)-B(h)\|_2^2
+\]
+using the same 2 motions. The last column gives the median of the absolute differences between the 2 statistics.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ & Used & Excluded & $10\%$ & Median & $90\%$ & Median gap\\
+\midrule
+$125$ & $985$ & $15$ & $0.476$ & $1.194$ & $3.097$ & $0.052$\\
+$250$ & $380$ & $20$ & $0.537$ & $1.135$ & $3.365$ & $0.050$\\
+$500$ & $95$ & $5$ & $0.642$ & $1.414$ & $3.114$ & $0.040$\\
+\midrule
+Limit & & & $0.744$ & $1.422$ & $3.287$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nearly head-on pairs were excluded as above, with the first coordinate of $e$ in place of the third. The gap decreases slowly, in line with the error term $O_P(N^{-1/6})$ in the proof of Theorem~\ref{subtract}. The computations are done by \texttt{subtraction\_test.py}, with the individual values in \texttt{subtraction.csv}. The limit row comes from $200000$ samples of the Poisson series in \texttt{subtraction\_limit.c}.
+
+Finally we computed the 2 integrals of Theorem~\ref{later} independently of the simulations. With $0\le p\le2\pi$ we put $a=(p+\sin p)/4+k\pi/2$ for $k=0,1,\ldots$. The substitution $p=v^3$ removes the singularity in the first interval. For the other intervals we expand the powers of $\varphi$ and sum in $k$ using the Hurwitz zeta function. The program \texttt{kappa.py} gives
+\[
+ \kappa\simeq4.747229743385,\qquad \kappa_4\simeq10.205909935246.
+\]
+Thus in the normalization of Theorem~\ref{later} the Gaussian limit is approximately $0.548\,G+0.904\,gI$.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{AC} A. Albouy and A. Chenciner, Le probl\`eme des $n$ corps et les distances mutuelles, \emph{Invent. Math.} \textbf{131} (1998), 151-184.
+\bibitem{AS} A. Albouy and J. Sun, On the eigenvalues of a central configuration, preprint, arXiv:2512.00661 (2025).
+\bibitem{ABP} A. Auffinger, G. Ben Arous and S. P\'ech\'e, Poisson convergence for the largest eigenvalues of heavy tailed random matrices, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{45} (2009), 589-610.
+\bibitem{B} J.B. Barbour, Einstein and Mach's principle, in \emph{The Genesis of General Relativity}, vol.~3, Springer (2007), 569-604.
+\bibitem{Be} J. Bertoin, \emph{L\'evy processes}, Cambridge University Press (1996).
+\bibitem{Bo} C. Bordenave, Eigenvalues of Euclidean random matrices, \emph{Random Structures Algorithms} \textbf{33} (2008), 515-532.
+\bibitem{C} A. Chenciner, The Lagrange reduction of the $N$-body problem, a survey, \emph{Acta Math. Vietnam.} \textbf{38} (2013), 165-186.
+\bibitem{DMZ} Y. Davydov, I. Molchanov and S. Zuyev, Strictly stable distributions on convex cones, \emph{Electron. J. Probab.} \textbf{13} (2008), 259-321.
+\bibitem{Di} P. Dive, Attraction des ellipso\"ides homog\`enes et r\'eciproques d'un th\'eor\`eme de Newton, \emph{Bull. Soc. Math. France} \textbf{59} (1931), 128-140.
+\bibitem{Ho} W. Hoeffding, A class of statistics with asymptotically normal distribution, \emph{Ann. Math. Statist.} \textbf{19} (1948), 293-325.
+\bibitem{HW} A.J. Hoffman and H.W. Wielandt, The variation of the spectrum of a normal matrix, \emph{Duke Math. J.} \textbf{20} (1953), 37-39.
+\bibitem{KM} H. Kang and G.W. Milton, Solutions to the P\'olya-Szeg\H o conjecture and the weak Eshelby conjecture, \emph{Arch. Ration. Mech. Anal.} \textbf{188} (2008), 93-116.
+\bibitem{KuS} P. Kustaanheimo and E. Stiefel, Perturbation theory of Kepler motion based on spinor regularization, \emph{J. Reine Angew. Math.} \textbf{218} (1965), 204-219.
+\bibitem{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson process}, Cambridge University Press (2018).
+\bibitem{MPZ} M. M\'ezard, G. Parisi and A. Zee, Spectra of Euclidean random matrices, \emph{Nuclear Phys. B} \textbf{559} (1999), 689-701.
+\bibitem{P} H. Poincar\'e, \emph{La science et l'hypoth\`ese}, Flammarion (1902).
+\bibitem{RS} H. Rein and D.S. Spiegel, IAS15: a fast, adaptive, high-order integrator for gravitational dynamics, accurate to machine precision over a billion orbits, \emph{Mon. Not. R. Astron. Soc.} \textbf{446} (2015), 1424-1437.
+\bibitem{R} R.T. Rajan, G. Leus and A.J. van der Veen, Relative kinematics of an anchorless network, \emph{Signal Process.} \textbf{157} (2019), 266-279.
+\bibitem{RST} M. Reitzner, M. Schulte and C. Th\"ale, Limit theory for the Gilbert graph, \emph{Adv. Appl. Math.} \textbf{88} (2017), 26-61.
+\bibitem{SWB} T. Scholak, T. Wellens and A. Buchleitner, Spectral backbone of excitation transport in ultracold Rydberg gases, \emph{Phys. Rev. A} \textbf{90} (2014), 063415.
+\bibitem{ST} M. Schulte and C. Th\"ale, Poisson point process convergence and extreme values in stochastic geometry, in \emph{Stochastic Analysis for Poisson Point Processes}, Springer (2016), 255-294.
+\bibitem{SS} E.L. Stiefel and G. Scheifele, \emph{Linear and regular celestial mechanics}, Springer (1971).
+\end{thebibliography}
+\end{document}
